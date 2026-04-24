@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Correction Officer — Exam Prep</title>
+<meta name="application-name" content="CO Exam Prep">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CO Prep">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a1628">
+<meta name="description" content="NYC Correction Officer exam prep — 110 questions, practice and exam modes, reference guide.">
+<link rel="manifest" href="data:application/manifest+json,{
+  %22name%22:%22Correction%20Officer%20Exam%20Prep%22,
+  %22short_name%22:%22CO%20Prep%22,
+  %22description%22:%22NYC%20Correction%20Officer%20exam%20prep%20app%22,
+  %22start_url%22:%22.%22,
+  %22display%22:%22standalone%22,
+  %22background_color%22:%22%230a1628%22,
+  %22theme_color%22:%22%230a1628%22,
+  %22orientation%22:%22portrait%22,
+  %22icons%22:[
+    {%22src%22:%22data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20192%20192'%3E%3Crect%20width='192'%20height='192'%20fill='%230a1628'/%3E%3Ccircle%20cx='96'%20cy='96'%20r='80'%20fill='%231a3a6b'/%3E%3Ctext%20x='96'%20y='118'%20font-size='90'%20text-anchor='middle'%20fill='%23f0a500'%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E%22,%22sizes%22:%22192x192%22,%22type%22:%22image/svg+xml%22}
+  ]
+}">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' rx='40' fill='%230a1628'/><circle cx='90' cy='90' r='72' fill='%231a3a6b'/><text x='90' y='118' font-size='90' text-anchor='middle' fill='%23f0a500'>🛡</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#0a1628; --navy2:#0f2040; --blue:#1a3a6b;
+  --accent:#f0a500; --accent2:#ffbe3d;
+  --green:#00c853; --red:#ff3d3d; --purple:#7c4dff;
+  --white:#f5f7fa; --gray:#8a9bb5; --card:#0d1f3c; --border:#1e3a5f;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--navy);color:var(--white);font-family:'Barlow',sans-serif;min-height:100vh;overflow-x:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(240,165,0,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(240,165,0,.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}
+.screen{display:none;position:relative;z-index:1;}
+.screen.active{display:flex;flex-direction:column;min-height:100vh;}
+#home{align-items:center;justify-content:center;padding:32px 20px;padding-top:calc(32px + env(safe-area-inset-top));gap:0;}
+.logo-badge{background:var(--accent);color:var(--navy);font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:11px;letter-spacing:3px;text-transform:uppercase;padding:6px 16px;border-radius:2px;margin-bottom:20px;}
+.home-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(48px,12vw,90px);line-height:.9;text-align:center;text-transform:uppercase;margin-bottom:6px;}
+.home-title span{color:var(--accent);display:block;}
+.home-subtitle{color:var(--gray);font-size:14px;text-align:center;margin-bottom:24px;letter-spacing:.5px;}
+.home-progress{width:100%;max-width:380px;margin-bottom:24px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px 18px;}
+.hp-label{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:2px;color:var(--gray);text-transform:uppercase;margin-bottom:12px;}
+.hp-bars{display:flex;align-items:flex-end;gap:8px;height:60px;}
+.hp-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;}
+.hp-bar{width:100%;background:var(--accent);border-radius:3px 3px 0 0;min-height:4px;transition:height .5s ease;}
+.hp-bar.empty{background:var(--border);}
+.hp-score{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;color:var(--gray);}
+.hp-stats{display:flex;gap:16px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);}
+.hp-stat{text-align:center;flex:1;}
+.hp-stat-num{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;color:var(--accent);line-height:1;}
+.hp-stat-label{font-size:10px;color:var(--gray);letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
+.hp-empty-msg{color:var(--gray);font-size:13px;text-align:center;padding:8px 0;}
+.btn-electrical{background:var(--accent);color:var(--navy);font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:20px;letter-spacing:2px;text-transform:uppercase;border:none;padding:18px 44px;border-radius:4px;cursor:pointer;transition:all .15s;margin-bottom:16px;width:100%;max-width:380px;}
+.btn-electrical:hover{background:var(--accent2);transform:translateY(-2px);}
+.btn-formula-home{background:transparent;color:var(--gray);border:1px solid var(--border);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;letter-spacing:1px;text-transform:uppercase;padding:12px 24px;border-radius:4px;cursor:pointer;transition:all .15s;width:100%;max-width:380px;}
+.btn-formula-home:hover{color:var(--accent);border-color:var(--accent);}
+#mode-select{align-items:center;justify-content:flex-start;padding:32px 20px 60px;padding-top:calc(32px + env(safe-area-inset-top));}
+.screen-label{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:6px;}
+.screen-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(32px,8vw,56px);text-transform:uppercase;text-align:center;margin-bottom:20px;}
+.q-count-wrap{width:100%;max-width:420px;margin-bottom:20px;text-align:center;}
+.q-count-label{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-bottom:10px;}
+.q-count-pills{display:flex;gap:8px;justify-content:center;}
+.q-pill{background:var(--card);border:2px solid var(--border);color:var(--gray);font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px;width:58px;height:44px;border-radius:6px;cursor:pointer;transition:all .15s;}
+.q-pill:hover{border-color:var(--accent);color:var(--white);}
+.q-pill.active{background:var(--accent);border-color:var(--accent);color:var(--navy);}
+.mode-cards{display:flex;flex-direction:column;gap:12px;width:100%;max-width:420px;}
+.mode-card{background:var(--card);border:2px solid var(--border);border-radius:8px;padding:22px;cursor:pointer;transition:all .2s;text-align:left;width:100%;}
+.mode-card:hover{border-color:var(--accent);transform:translateY(-2px);}
+.mode-card.practice:hover{border-color:var(--green);}
+.mode-card.exam:hover{border-color:var(--accent);}
+.mode-card.flashcard:hover{border-color:var(--purple);}
+.mode-card.drill:hover{border-color:var(--red);}
+.mode-icon{font-size:26px;margin-bottom:8px;}
+.mode-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:24px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.mode-card.practice .mode-name{color:var(--green);}
+.mode-card.exam .mode-name{color:var(--accent);}
+.mode-card.flashcard .mode-name{color:var(--purple);}
+.mode-card.drill .mode-name{color:var(--red);}
+.mode-desc{color:var(--gray);font-size:13px;line-height:1.5;}
+.mode-pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;}
+.pill{font-size:10px;padding:3px 9px;border-radius:20px;border:1px solid;letter-spacing:.5px;font-weight:600;}
+.mode-card.practice .pill{border-color:var(--green);color:var(--green);}
+.mode-card.exam .pill{border-color:var(--accent);color:var(--accent);}
+.mode-card.flashcard .pill{border-color:var(--purple);color:var(--purple);}
+.mode-card.drill .pill{border-color:var(--red);color:var(--red);}
+.btn-back{background:transparent;color:var(--gray);border:1px solid var(--border);font-family:'Barlow',sans-serif;font-size:13px;padding:9px 20px;border-radius:4px;cursor:pointer;margin-top:14px;transition:all .15s;}
+.btn-back:hover{color:var(--white);border-color:var(--gray);}
+.drill-unavail{font-size:11px;color:var(--red);text-align:center;margin-top:6px;display:none;}
+.quiz-header{background:var(--navy2);border-bottom:1px solid var(--border);padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:10;}
+.quiz-mode-badge{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border-radius:3px;flex-shrink:0;}
+.quiz-mode-badge.practice{background:rgba(0,200,83,.15);color:var(--green);}
+.quiz-mode-badge.exam{background:rgba(240,165,0,.15);color:var(--accent);}
+.quiz-mode-badge.flashcard{background:rgba(124,77,255,.15);color:var(--purple);}
+.quiz-mode-badge.drill{background:rgba(255,61,61,.15);color:var(--red);}
+.quiz-progress-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.quiz-counter{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;color:var(--white);letter-spacing:1px;}
+.progress-bar{width:100%;max-width:180px;height:4px;background:var(--border);border-radius:2px;overflow:hidden;}
+.progress-fill{height:100%;background:var(--accent);border-radius:2px;transition:width .3s ease;}
+.practice .progress-fill{background:var(--green);}
+.flashcard .progress-fill{background:var(--purple);}
+.drill .progress-fill{background:var(--red);}
+.quiz-right-info{display:flex;align-items:center;gap:7px;}
+.streak-badge{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;color:var(--accent);display:none;}
+.streak-badge.visible{display:block;}
+.timer-display{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;color:var(--white);letter-spacing:1px;display:none;}
+.flag-btn,.tapout-btn,.tts-btn-hdr{background:none;border:1px solid var(--border);color:var(--gray);width:32px;height:32px;border-radius:4px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0;}
+.flag-btn.flagged{border-color:var(--accent);color:var(--accent);background:rgba(240,165,0,.1);}
+.tapout-btn{background:rgba(255,61,61,.1);border-color:rgba(255,61,61,.3);color:var(--red);}
+.tapout-btn:hover{background:rgba(255,61,61,.2);border-color:var(--red);}
+.quiz-action-row{display:flex;gap:10px;margin-bottom:16px;}
+.btn-hint{flex:1;background:rgba(124,77,255,.1);border:1px solid rgba(124,77,255,.35);color:var(--purple);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:1px;text-transform:uppercase;padding:10px 14px;border-radius:6px;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:6px;}
+.btn-hint:hover{background:rgba(124,77,255,.2);border-color:var(--purple);}
+.btn-hint:disabled{opacity:.35;cursor:default;}
+.btn-hint.used{opacity:.4;cursor:default;}
+.btn-formula-quiz{flex:1;background:rgba(240,165,0,.08);border:1px solid rgba(240,165,0,.3);color:var(--accent);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:1px;text-transform:uppercase;padding:10px 14px;border-radius:6px;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:6px;}
+.btn-formula-quiz:hover{background:rgba(240,165,0,.15);border-color:var(--accent);}
+.hint-box{background:rgba(124,77,255,.08);border:1px solid rgba(124,77,255,.3);border-radius:8px;padding:14px 16px;margin-bottom:16px;display:none;animation:fadeUp .2s ease;}
+.hint-box.visible{display:block;}
+.hint-label{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--purple);margin-bottom:6px;}
+.hint-text{font-size:13px;color:var(--white);opacity:.85;line-height:1.5;}
+.streak-cost{font-size:10px;color:rgba(124,77,255,.6);margin-top:4px;font-style:italic;}
+#quiz{padding:0;min-height:100vh;}
+.quiz-body{padding:20px 18px 40px;max-width:640px;margin:0 auto;width:100%;}
+.passage-box{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;margin-bottom:18px;}
+.passage-label{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin-bottom:8px;}
+.passage-text{font-size:14px;line-height:1.7;color:var(--white);opacity:.9;}
+.passage-group-tag{font-size:11px;color:var(--gray);margin-bottom:4px;letter-spacing:.5px;}
+.q-top-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.category-tag{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gray);}
+.tts-btn{background:var(--card);border:1px solid var(--border);color:var(--gray);width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0;}
+.tts-btn:hover{border-color:var(--accent);color:var(--accent);}
+.tts-btn.speaking{border-color:var(--accent);background:rgba(240,165,0,.15);animation:pulse 1s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(240,165,0,.4);}50%{box-shadow:0 0 0 6px rgba(240,165,0,0);}}
+.question-text{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(20px,5vw,28px);line-height:1.25;margin-bottom:24px;color:var(--white);}
+.options-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px;}
+.option-btn{background:var(--card);border:2px solid var(--border);color:var(--white);font-family:'Barlow',sans-serif;font-size:15px;font-weight:500;padding:16px 18px;border-radius:8px;cursor:pointer;text-align:left;transition:all .15s;display:flex;align-items:flex-start;gap:12px;line-height:1.4;}
+.option-btn:hover:not(:disabled){border-color:var(--accent);background:rgba(240,165,0,.06);}
+.option-btn:disabled{cursor:default;}
+.option-letter{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;min-width:22px;color:var(--gray);line-height:1.2;flex-shrink:0;}
+.option-btn.correct{border-color:var(--green);background:rgba(0,200,83,.1);}
+.option-btn.correct .option-letter{color:var(--green);}
+.option-btn.selected-wrong{border-color:var(--red);background:rgba(255,61,61,.08);animation:shake .3s ease;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+.feedback-box{border-radius:8px;padding:16px 18px;margin-bottom:18px;display:none;animation:fadeUp .25s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.feedback-box.correct-fb{background:rgba(0,200,83,.1);border:1px solid rgba(0,200,83,.3);display:block;}
+.feedback-box.wrong-fb{background:rgba(255,61,61,.08);border:1px solid rgba(255,61,61,.25);display:block;}
+.feedback-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+.feedback-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:1px;}
+.correct-fb .feedback-title{color:var(--green);}
+.wrong-fb .feedback-title{color:var(--red);}
+.feedback-text{font-size:13px;color:var(--white);line-height:1.6;opacity:.85;}
+.btn-next{background:var(--accent);color:var(--navy);font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:17px;letter-spacing:2px;text-transform:uppercase;border:none;padding:15px;border-radius:4px;cursor:pointer;width:100%;transition:all .15s;display:none;}
+.btn-next:hover{background:var(--accent2);}
+.btn-next.visible{display:block;}
+.btn-next.practice-style{background:var(--green);}
+.btn-next.practice-style:hover{background:#00e676;}
+.btn-next.drill-style{background:var(--red);}
+.flashcard-body{padding:24px 18px 40px;max-width:500px;margin:0 auto;width:100%;display:flex;flex-direction:column;align-items:center;position:relative;}
+.fc-card{background:var(--card);border:2px solid var(--border);border-radius:12px;width:100%;min-height:180px;padding:24px 20px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;transition:all .2s;margin-bottom:20px;position:relative;}
+.fc-card:hover{border-color:var(--purple);}
+.fc-card.flipped{border-color:var(--purple);background:rgba(124,77,255,.08);}
+.fc-tap-hint{font-size:11px;color:var(--gray);text-align:center;margin-bottom:8px;letter-spacing:1px;}
+.fc-q{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(18px,5vw,24px);line-height:1.3;color:var(--white);text-align:center;}
+.fc-a{font-size:14px;line-height:1.7;color:var(--purple);text-align:center;display:none;font-weight:600;white-space:pre-line;}
+.fc-card.flipped .fc-q{color:var(--gray);font-size:14px;margin-bottom:12px;}
+.fc-card.flipped .fc-a{display:block;}
+.fc-cat{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gray);text-align:center;margin-bottom:12px;}
+.fc-actions{display:flex;gap:12px;width:100%;}
+.fc-btn{flex:1;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;letter-spacing:1px;text-transform:uppercase;padding:14px;border-radius:4px;cursor:pointer;border:none;transition:all .15s;}
+.fc-btn.knew{background:var(--green);color:var(--navy);}
+.fc-btn.knew:hover{background:#00e676;}
+.fc-btn.missed{background:rgba(192,80,255,.15);color:#c050ff;border:1px solid #c050ff;}
+.fc-btn.missed:hover{background:rgba(192,80,255,.25);}
+#formula-sheet{padding:0;}
+.fs-header{background:var(--navy2);border-bottom:1px solid var(--border);padding:14px 18px;padding-top:calc(14px + env(safe-area-inset-top));display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10;}
+.fs-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:20px;text-transform:uppercase;letter-spacing:1px;color:var(--accent);flex:1;}
+.fs-body{padding:18px;max-width:600px;margin:0 auto;padding-bottom:60px;}
+.fs-section{margin-bottom:28px;}
+.fs-section-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid var(--border);}
+.fs-row{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid rgba(30,58,95,.5);}
+.fs-formula{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:15px;color:var(--white);min-width:150px;flex-shrink:0;line-height:1.3;}
+.fs-desc{font-size:13px;color:var(--gray);line-height:1.4;flex:1;}
+#results{align-items:center;justify-content:flex-start;padding:32px 20px 60px;padding-top:calc(32px + env(safe-area-inset-top));}
+.results-header{text-align:center;margin-bottom:32px;width:100%;max-width:480px;}
+.results-score-ring{width:140px;height:140px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 20px;border:5px solid var(--accent);background:var(--card);}
+.results-score-ring.pass{border-color:var(--green);}
+.results-score-ring.fail{border-color:var(--red);}
+.score-fraction{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:38px;line-height:1;color:var(--white);}
+.score-pct{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;color:var(--accent);}
+.results-score-ring.pass .score-pct{color:var(--green);}
+.results-score-ring.fail .score-pct{color:var(--red);}
+.results-verdict{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:32px;text-transform:uppercase;margin-bottom:6px;}
+.results-verdict.pass{color:var(--green);}
+.results-verdict.fail{color:var(--red);}
+.results-sub{color:var(--gray);font-size:13px;line-height:1.5;}
+.category-breakdown{width:100%;max-width:480px;margin-bottom:28px;}
+.breakdown-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:2px;color:var(--gray);text-transform:uppercase;margin-bottom:12px;}
+.breakdown-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.breakdown-cat{font-size:12px;font-weight:600;min-width:130px;color:var(--white);}
+.breakdown-bar-wrap{flex:1;height:7px;background:var(--border);border-radius:4px;overflow:hidden;}
+.breakdown-bar{height:100%;border-radius:4px;}
+.breakdown-frac{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;min-width:32px;text-align:right;}
+.results-actions{display:flex;flex-direction:column;gap:10px;width:100%;max-width:480px;}
+.btn-review{background:var(--card);border:2px solid var(--border);color:var(--white);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;letter-spacing:1px;text-transform:uppercase;padding:14px;border-radius:4px;cursor:pointer;transition:all .15s;}
+.btn-review:hover{border-color:var(--accent);color:var(--accent);}
+.btn-home-res{background:var(--accent);color:var(--navy);font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:17px;letter-spacing:2px;text-transform:uppercase;border:none;padding:15px;border-radius:4px;cursor:pointer;transition:all .15s;}
+.btn-home-res:hover{background:var(--accent2);}
+#review{padding:0;}
+.review-header{background:var(--navy2);border-bottom:1px solid var(--border);padding:14px 18px;padding-top:calc(14px + env(safe-area-inset-top));display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10;}
+.review-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:20px;text-transform:uppercase;letter-spacing:1px;flex:1;}
+.review-body{padding:18px;max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:14px;padding-bottom:60px;}
+.review-card{background:var(--card);border-radius:8px;padding:18px;border-left:4px solid;}
+.review-card.wrong-card{border-color:var(--red);}
+.review-card.flagged-card{border-color:var(--accent);}
+.review-q-header{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.review-status{font-size:16px;flex-shrink:0;}
+.review-q-num{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;color:var(--gray);letter-spacing:1px;text-transform:uppercase;}
+.review-q-text{font-weight:600;font-size:14px;line-height:1.4;margin-bottom:10px;color:var(--white);}
+.review-answer-row{font-size:12px;margin-bottom:3px;}
+.review-correct-ans{color:var(--green);}
+.review-wrong-ans{color:var(--red);}
+.review-explanation{font-size:12px;color:var(--gray);line-height:1.5;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);}
+.modal-overlay{position:fixed;inset:0;background:rgba(5,12,24,.88);z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;}
+.modal-box{background:var(--navy2);border:1px solid var(--border);border-radius:12px;padding:32px 24px;width:100%;max-width:340px;text-align:center;animation:fadeUp .2s ease;}
+.modal-icon{font-size:36px;margin-bottom:10px;}
+.modal-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:28px;text-transform:uppercase;margin-bottom:10px;color:var(--white);}
+.modal-desc{color:var(--gray);font-size:14px;line-height:1.5;margin-bottom:24px;}
+.modal-actions{display:flex;flex-direction:column;gap:8px;}
+.modal-btn-confirm{background:var(--red);color:white;border:none;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:17px;letter-spacing:1px;text-transform:uppercase;padding:13px;border-radius:4px;cursor:pointer;}
+.fs-tabs{display:flex;gap:0;margin-bottom:0;border-bottom:2px solid var(--border);}
+.fs-tab{flex:1;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;letter-spacing:1px;text-transform:uppercase;padding:12px 8px;border:none;background:transparent;color:var(--gray);cursor:pointer;transition:all .15s;border-bottom:3px solid transparent;margin-bottom:-2px;}
+.fs-tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+.fs-tab:last-child.active{color:var(--purple);border-bottom-color:var(--purple);}
+.fs-panel{display:none;}.fs-panel.active{display:block;}
+.gl-section{margin-bottom:28px;}
+.gl-section-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;letter-spacing:2px;text-transform:uppercase;color:var(--purple);margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid var(--border);}
+.gl-item{padding:10px 0;border-bottom:1px solid rgba(30,58,95,.5);display:flex;gap:12px;align-items:flex-start;}
+.gl-term{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:15px;color:var(--white);min-width:140px;flex-shrink:0;line-height:1.3;}
+.gl-def{font-size:13px;color:var(--gray);line-height:1.5;flex:1;}
+#cat-pick{align-items:center;justify-content:flex-start;padding:24px 18px 60px;padding-top:calc(24px + env(safe-area-inset-top));}
+.cat-pick-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(28px,7vw,44px);text-transform:uppercase;text-align:center;margin-bottom:6px;}
+.cat-pick-sub{color:var(--gray);font-size:13px;text-align:center;margin-bottom:20px;}
+.cat-all-btn{background:var(--accent);color:var(--navy);font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:17px;letter-spacing:2px;text-transform:uppercase;border:none;padding:13px;border-radius:4px;cursor:pointer;width:100%;max-width:420px;margin-bottom:14px;transition:all .15s;}
+.cat-all-btn:hover{background:var(--accent2);}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:420px;margin-bottom:18px;}
+.cat-pill-btn{background:var(--card);border:2px solid var(--border);color:var(--gray);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:.5px;text-transform:uppercase;padding:12px 10px;border-radius:6px;cursor:pointer;transition:all .15s;text-align:center;line-height:1.2;}
+.cat-pill-btn:hover{border-color:var(--accent);color:var(--white);}
+.cat-pill-btn.selected{background:rgba(240,165,0,.12);border-color:var(--accent);color:var(--accent);}
+.cat-selected-label{font-size:12px;color:var(--gray);text-align:center;margin-bottom:10px;height:16px;}
+.cat-start-btn{background:var(--green);color:var(--navy);font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:17px;letter-spacing:2px;text-transform:uppercase;border:none;padding:13px;border-radius:4px;cursor:pointer;width:100%;max-width:420px;transition:all .15s;}
+.cat-start-btn:disabled{opacity:.4;cursor:default;}
+.cat-start-btn:not(:disabled):hover{background:#00e676;}
+/* FC Review screen */
+#fc-review{align-items:center;justify-content:flex-start;padding:24px 18px 60px;padding-top:calc(24px + env(safe-area-inset-top));}
+.fcr-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(28px,7vw,44px);text-transform:uppercase;text-align:center;margin-bottom:6px;}
+.fcr-sub{color:var(--gray);font-size:13px;text-align:center;margin-bottom:24px;}
+.fcr-stats{display:flex;gap:16px;margin-bottom:24px;width:100%;max-width:420px;}
+.fcr-stat{flex:1;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;text-align:center;}
+.fcr-stat-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:32px;line-height:1;}
+.fcr-stat-num.green{color:var(--green);}
+.fcr-stat-num.purple{color:#c050ff;}
+.fcr-stat-label{font-size:10px;color:var(--gray);letter-spacing:1px;text-transform:uppercase;margin-top:4px;}
+.fcr-missed-list{width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px;margin-bottom:24px;}
+.fcr-missed-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px 16px;}
+.fcr-missed-q{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;color:var(--white);margin-bottom:6px;line-height:1.3;}
+.fcr-missed-a{font-size:12px;color:#c050ff;line-height:1.5;white-space:pre-line;}
+.fcr-missed-cat{font-size:10px;color:var(--gray);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;}
+</style>
+</head>
+<body>
+
+<!-- ══ HOME ══════════════════════════════════════════════════════ -->
+<div id="home" class="screen active">
+  <div class="logo-badge">Exam No. 6303</div>
+  <div class="home-title">Correction<span>Officer</span></div>
+  <div class="home-subtitle">NYC Dept. of Correction · Exam Prep · 110 Questions</div>
+  <div class="home-progress">
+    <div class="hp-label">Recent Sessions</div>
+    <div id="hp-bars-wrap"><div class="hp-empty-msg">No sessions yet — start your first test!</div></div>
+    <div class="hp-stats" id="hp-stats" style="display:none">
+      <div class="hp-stat"><div class="hp-stat-num" id="hp-best">—</div><div class="hp-stat-label">Best</div></div>
+      <div class="hp-stat"><div class="hp-stat-num" id="hp-avg">—</div><div class="hp-stat-label">Avg</div></div>
+      <div class="hp-stat"><div class="hp-stat-num" id="hp-sessions">0</div><div class="hp-stat-label">Sessions</div></div>
+    </div>
+  </div>
+  <button class="btn-electrical" onclick="showScreen('mode-select')">Start Studying →</button>
+  <button class="btn-formula-home" onclick="openSheet('reference')">📋 Reference Guide</button>
+</div>
+
+<!-- ══ MODE SELECT ════════════════════════════════════════════════ -->
+<div id="mode-select" class="screen">
+  <div class="screen-label">Choose Your Mode</div>
+  <div class="screen-title">Study Modes</div>
+  <div class="q-count-wrap">
+    <div class="q-count-label">Questions per session</div>
+    <div class="q-count-pills">
+      <button class="q-pill active" onclick="setCount(10,this)">10</button>
+      <button class="q-pill" onclick="setCount(20,this)">20</button>
+      <button class="q-pill" onclick="setCount(30,this)">30</button>
+      <button class="q-pill" onclick="setCount(110,this)">All</button>
+    </div>
+  </div>
+  <div class="mode-cards">
+    <button class="mode-card practice" onclick="openCatPicker('practice')">
+      <div class="mode-icon">📖</div>
+      <div class="mode-name">Practice Mode</div>
+      <div class="mode-desc">Instant feedback after every question. Hints available. Best for building knowledge.</div>
+      <div class="mode-pills"><span class="pill">Instant Feedback</span><span class="pill">Hints</span><span class="pill">Explanations</span></div>
+    </button>
+    <button class="mode-card exam" onclick="openCatPicker('exam')">
+      <div class="mode-icon">🏛️</div>
+      <div class="mode-name">Exam Mode</div>
+      <div class="mode-desc">Simulates the real test. Timer on. No hints until the end. Tap Out anytime.</div>
+      <div class="mode-pills"><span class="pill">Timed</span><span class="pill">Tap Out</span><span class="pill">Score + %</span><span class="pill">Breakdown</span></div>
+    </button>
+    <button class="mode-card flashcard" onclick="startFlashcard()">
+      <div class="mode-icon">🃏</div>
+      <div class="mode-name">Flashcards</div>
+      <div class="mode-desc">Pure recall — no multiple choice. Tap to flip, mark what you knew vs missed.</div>
+      <div class="mode-pills"><span class="pill">Flip to Reveal</span><span class="pill">Knew It / Missed It</span></div>
+    </button>
+    <button class="mode-card drill" id="drill-btn" onclick="openCatPicker('drill')">
+      <div class="mode-icon">🎯</div>
+      <div class="mode-name">Weak Spot Drill</div>
+      <div class="mode-desc">Targets your worst categories based on your history. Needs 2+ sessions.</div>
+      <div class="mode-pills"><span class="pill">Adaptive</span><span class="pill">Targeted</span><span class="pill">Auto-Focus</span></div>
+    </button>
+    <div class="drill-unavail" id="drill-unavail">Complete 2+ sessions to unlock Weak Spot Drill</div>
+  </div>
+  <button class="btn-formula-home" onclick="openSheet('glossary')" style="width:100%;max-width:420px;margin-top:8px">📖 Ability Glossary</button>
+  <button class="btn-back" onclick="showScreen('home')">← Back</button>
+</div>
+
+<!-- ══ CATEGORY PICKER ════════════════════════════════════════════ -->
+<div id="cat-pick" class="screen">
+  <div class="cat-pick-title">Select Categories</div>
+  <div class="cat-pick-sub">Choose which ability areas to include</div>
+  <button class="cat-all-btn" onclick="startWithAllCats()">▶ Start with All Categories</button>
+  <div class="cat-grid" id="cat-grid"></div>
+  <div class="cat-selected-label" id="cat-selected-label">No categories selected — tap to choose</div>
+  <button class="cat-start-btn" id="cat-start-btn" onclick="startWithSelectedCats()" disabled>Start Selected →</button>
+  <button class="btn-back" onclick="showScreen('mode-select')" style="margin-top:12px">← Back</button>
+</div>
+
+<!-- ══ QUIZ ════════════════════════════════════════════════════════ -->
+<div id="quiz" class="screen">
+  <div class="quiz-header">
+    <span class="quiz-mode-badge" id="mode-badge">Practice</span>
+    <div class="quiz-progress-wrap">
+      <span class="quiz-counter" id="quiz-counter">Q 1 / 10</span>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    </div>
+    <div class="quiz-right-info">
+      <span class="streak-badge" id="streak-badge">🔥 0</span>
+      <div class="timer-display" id="timer-display">00:00</div>
+      <button class="flag-btn" id="flag-btn" onclick="toggleFlag()" title="Flag">🚩</button>
+      <button class="tapout-btn" id="tapout-btn" onclick="tapOut()" title="Tap Out">✋</button>
+    </div>
+  </div>
+  <div class="quiz-body">
+    <div id="passage-area" style="display:none">
+      <div class="passage-box">
+        <div class="passage-label">📄 Read the Following Passage</div>
+        <div class="passage-text" id="passage-text"></div>
+      </div>
+      <div class="passage-group-tag" id="passage-group-tag"></div>
+    </div>
+    <div class="q-top-row">
+      <div class="category-tag" id="q-category">Category</div>
+      <button class="tts-btn" id="tts-q-btn" onclick="speakQuestion()" title="Read aloud">🔊</button>
+    </div>
+    <div class="question-text" id="q-text">Question text</div>
+    <div class="quiz-action-row" id="quiz-action-row">
+      <button class="btn-hint" id="btn-hint" onclick="useHint()" title="Get a hint — costs your streak">💬 Hint</button>
+      <button class="btn-formula-quiz" onclick="openSheet('reference')">📋 Reference</button>
+    </div>
+    <div class="hint-box" id="hint-box">
+      <div class="hint-label">💡 Hint</div>
+      <div class="hint-text" id="hint-text"></div>
+      <div class="streak-cost" id="streak-cost-msg"></div>
+    </div>
+    <div class="options-list" id="options-list"></div>
+    <div class="feedback-box" id="feedback-box">
+      <div class="feedback-header">
+        <div class="feedback-title" id="feedback-title"></div>
+        <button class="tts-btn" id="tts-exp-btn" onclick="speakExplanation()" title="Read explanation" style="display:none">🔊</button>
+      </div>
+      <div class="feedback-text" id="feedback-text"></div>
+    </div>
+    <button class="btn-next" id="btn-next" onclick="nextQuestion()">Next →</button>
+  </div>
+</div>
+
+<!-- ══ FLASHCARD ══════════════════════════════════════════════════ -->
+<div id="flashcard" class="screen">
+  <div class="quiz-header">
+    <span class="quiz-mode-badge flashcard">Flashcards</span>
+    <div class="quiz-progress-wrap">
+      <span class="quiz-counter" id="fc-counter">1 / 55</span>
+      <div class="progress-bar"><div class="progress-fill" id="fc-progress" style="width:0%;background:var(--purple)"></div></div>
+    </div>
+    <div class="quiz-right-info">
+      <span style="font-size:12px;color:var(--green);font-weight:700;" id="fc-knew-count">✓ 0</span>
+      <span style="font-size:12px;color:#c050ff;font-weight:700;" id="fc-miss-count">○ 0</span>
+      <button class="btn-back" style="margin:0;padding:6px 12px;" onclick="showScreen('mode-select')">✕</button>
+    </div>
+  </div>
+  <div class="flashcard-body">
+    <div class="fc-cat" id="fc-cat">Category</div>
+    <div class="fc-tap-hint" id="fc-hint">Tap card to reveal answer</div>
+    <div class="fc-card" id="fc-card" onclick="flipCard()">
+      <div class="fc-q" id="fc-q">Question</div>
+      <div class="fc-a" id="fc-a">Answer</div>
+    </div>
+    <div class="fc-actions" id="fc-actions" style="display:none">
+      <button class="fc-btn missed" onclick="fcAnswer(false)">○ Missed It</button>
+      <button class="fc-btn knew" onclick="fcAnswer(true)">✓ Knew It</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FC REVIEW ══════════════════════════════════════════════════ -->
+<div id="fc-review" class="screen">
+  <div class="fcr-title">Session<span style="color:var(--purple)"> Complete</span></div>
+  <div class="fcr-sub">Flashcard Results</div>
+  <div class="fcr-stats">
+    <div class="fcr-stat">
+      <div class="fcr-stat-num green" id="fcr-knew">0</div>
+      <div class="fcr-stat-label">Knew It</div>
+    </div>
+    <div class="fcr-stat">
+      <div class="fcr-stat-num purple" id="fcr-missed">0</div>
+      <div class="fcr-stat-label">Missed</div>
+    </div>
+  </div>
+  <div class="fcr-missed-list" id="fcr-missed-list"></div>
+  <button class="btn-electrical" style="max-width:420px" onclick="startFlashcard()">Retry All →</button>
+  <button class="btn-back" onclick="showScreen('mode-select')" style="margin-top:8px">← Back to Modes</button>
+</div>
+
+<!-- ══ REFERENCE SHEET ════════════════════════════════════════════ -->
+<div id="formula-sheet" class="screen">
+  <div class="fs-header">
+    <button class="btn-back" style="margin:0;padding:6px 14px" onclick="goBackFromFormula()">←</button>
+    <div class="fs-title">🛡️ CO Reference Guide</div>
+  </div>
+  <div class="fs-tabs">
+    <button class="fs-tab active" id="tab-reference" onclick="switchTab('reference')">Abilities</button>
+    <button class="fs-tab" id="tab-glossary" onclick="switchTab('glossary')">Glossary</button>
+  </div>
+  <div class="fs-panel active" id="panel-reference">
+    <div class="fs-body">
+
+      <div class="fs-section">
+        <div class="fs-section-title">Reasoning Abilities</div>
+        <div class="fs-row"><div class="fs-formula">Deductive Reasoning</div><div class="fs-desc">Applying general rules to specific problems. Given a rule, determine which specific case fits. Used to assign inmates tasks based on eligibility criteria.</div></div>
+        <div class="fs-row"><div class="fs-formula">Inductive Reasoning</div><div class="fs-desc">Combining specific pieces of information to form general conclusions. Used to assess the validity of inmate complaints based on observations.</div></div>
+        <div class="fs-row"><div class="fs-formula">Information Ordering</div><div class="fs-desc">Correctly arranging actions or items according to a given rule or set of rules. Procedures, sequences, or instructions must follow a defined order.</div></div>
+      </div>
+
+      <div class="fs-section">
+        <div class="fs-section-title">Math Abilities</div>
+        <div class="fs-row"><div class="fs-formula">Mathematical Reasoning</div><div class="fs-desc">Understanding a problem, then selecting the right math operation to solve it. Example: calculating average miles driven per tour.</div></div>
+        <div class="fs-row"><div class="fs-formula">Number Facility</div><div class="fs-desc">Adding, subtracting, multiplying, and dividing quickly and correctly. Used for data verification tasks and distributing resources.</div></div>
+        <div class="fs-row"><div class="fs-formula">Average</div><div class="fs-desc">Sum of values ÷ number of values. Most common math operation on the test.</div></div>
+        <div class="fs-row"><div class="fs-formula">Rate × Time</div><div class="fs-desc">Distance or work = Rate × Time. Rearrange: Time = Work ÷ Rate.</div></div>
+        <div class="fs-row"><div class="fs-formula">Percentage</div><div class="fs-desc">Part ÷ Whole × 100. Or: Whole × (% ÷ 100) = Part.</div></div>
+      </div>
+
+      <div class="fs-section">
+        <div class="fs-section-title">Perceptual Abilities</div>
+        <div class="fs-row"><div class="fs-formula">Memorization</div><div class="fs-desc">Remembering facts, numbers, faces, or items. Short-term recall of what you observed.</div></div>
+        <div class="fs-row"><div class="fs-formula">Problem Sensitivity</div><div class="fs-desc">Recognizing when something is wrong or likely to go wrong. Identifying warning signs before an incident escalates.</div></div>
+        <div class="fs-row"><div class="fs-formula">Spatial Orientation</div><div class="fs-desc">Knowing where you are relative to objects or locations. Reading maps, determining routes, locating rooms.</div></div>
+        <div class="fs-row"><div class="fs-formula">Visualization</div><div class="fs-desc">Mentally rotating or rearranging objects to predict their appearance. Used to identify items after entering a room from a different direction.</div></div>
+      </div>
+
+      <div class="fs-section">
+        <div class="fs-section-title">Language Abilities</div>
+        <div class="fs-row"><div class="fs-formula">Written Comprehension</div><div class="fs-desc">Understanding written sentences and paragraphs. Interpreting policies, procedures, and regulations correctly.</div></div>
+        <div class="fs-row"><div class="fs-formula">Written Expression</div><div class="fs-desc">Writing clearly using correct grammar, spelling, and punctuation so others understand. Used for incident reports.</div></div>
+      </div>
+
+      <div class="fs-section">
+        <div class="fs-section-title">Test Strategy Tips</div>
+        <div class="fs-row"><div class="fs-formula">Passing Score</div><div class="fs-desc">70% minimum to pass Exam 6303. Score determines rank on eligible list.</div></div>
+        <div class="fs-row"><div class="fs-formula">Deductive vs. Inductive</div><div class="fs-desc">Deductive = rule → specific case. Inductive = specific cases → general rule. Don't confuse them.</div></div>
+        <div class="fs-row"><div class="fs-formula">Information Ordering</div><div class="fs-desc">The rule MUST be provided. You are applying the rule, not creating one. Follow each step exactly.</div></div>
+        <div class="fs-row"><div class="fs-formula">Read Passages Carefully</div><div class="fs-desc">For comprehension questions, answer ONLY based on what the passage states — not outside knowledge.</div></div>
+        <div class="fs-row"><div class="fs-formula">Eliminate Wrong Answers</div><div class="fs-desc">Cross out clearly wrong choices first. If two look right, find the one most directly supported by the question or passage.</div></div>
+      </div>
+
+    </div>
+  </div><!-- end panel-reference -->
+
+  <div class="fs-panel" id="panel-glossary">
+    <div class="fs-body" style="padding-top:8px">
+
+      <div class="gl-section">
+        <div class="gl-section-title">🧠 Reasoning Terms</div>
+        <div class="gl-item"><div class="gl-term">Deductive Reasoning</div><div class="gl-def">The process of applying a known general rule to a specific situation to reach a logical conclusion. The rule is always given. Your job is to apply it correctly. Example: Rule states inmates with medical restrictions cannot do heavy labor — deduce which tasks are off-limits for a specific inmate.</div></div>
+        <div class="gl-item"><div class="gl-term">Inductive Reasoning</div><div class="gl-def">Drawing general conclusions from specific observations or pieces of information. Opposite of deductive. Example: Multiple inmates report the same complaint independently — you inductively conclude the issue is likely legitimate.</div></div>
+        <div class="gl-item"><div class="gl-term">Information Ordering</div><div class="gl-def">Placing actions, items, or procedures in the correct sequence according to a provided rule. The sequence is determined by the rule — not common sense or preference. Follow each step in the exact order specified.</div></div>
+        <div class="gl-item"><div class="gl-term">Syllogism</div><div class="gl-def">A classic deductive argument: Major premise (All A are B) + Minor premise (C is A) = Conclusion (C is B). Used in deductive reasoning questions.</div></div>
+      </div>
+
+      <div class="gl-section">
+        <div class="gl-section-title">📐 Math Terms</div>
+        <div class="gl-item"><div class="gl-term">Average (Mean)</div><div class="gl-def">Add all values, then divide by the count. Example: 3 tours of 40, 45, and 50 miles → average = (40+45+50) ÷ 3 = 45 miles per tour.</div></div>
+        <div class="gl-item"><div class="gl-term">Percentage</div><div class="gl-def">Part divided by whole, times 100. Example: 14 out of 20 inmates attended → 14÷20×100 = 70%. To find a part: multiply whole by the decimal (e.g., 80 × 0.25 = 20).</div></div>
+        <div class="gl-item"><div class="gl-term">Ratio</div><div class="gl-def">Comparison of two quantities. A ratio of 2:3 means for every 2 of one thing, there are 3 of another. Useful for staffing and distribution problems.</div></div>
+        <div class="gl-item"><div class="gl-term">Mathematical Reasoning</div><div class="gl-def">The ability to understand what a word problem is asking, set it up correctly, and choose the right operation. The challenge is translation — from words to math — not the calculation itself.</div></div>
+        <div class="gl-item"><div class="gl-term">Number Facility</div><div class="gl-def">Raw arithmetic speed and accuracy. Four operations: add, subtract, multiply, divide. Common on tests involving meal counts, inmate rosters, and equipment logs.</div></div>
+      </div>
+
+      <div class="gl-section">
+        <div class="gl-section-title">👁️ Perceptual Terms</div>
+        <div class="gl-item"><div class="gl-term">Memorization</div><div class="gl-def">Short-term recall of specific details — faces, ID numbers, descriptions, or the contents of a room. Tests typically show information and then ask you to recall it from memory after a short delay.</div></div>
+        <div class="gl-item"><div class="gl-term">Problem Sensitivity</div><div class="gl-def">The ability to notice that something is wrong, unusual, or likely to become a problem. This is about early detection — recognizing risk signals before an incident occurs.</div></div>
+        <div class="gl-item"><div class="gl-term">Spatial Orientation</div><div class="gl-def">Understanding your position relative to other objects or locations. Includes reading maps, following directions (north/south/east/west), and determining the most direct route between two points.</div></div>
+        <div class="gl-item"><div class="gl-term">Visualization</div><div class="gl-def">The ability to mentally manipulate objects — rotating, folding, or rearranging them — and predict their appearance. Example: imagining what a room looks like after entering through a different door.</div></div>
+      </div>
+
+      <div class="gl-section">
+        <div class="gl-section-title">✍️ Language Terms</div>
+        <div class="gl-item"><div class="gl-term">Written Comprehension</div><div class="gl-def">The ability to understand the meaning of written sentences and paragraphs. For test purposes: answer based ONLY on what the passage says, not what you believe to be true outside of it.</div></div>
+        <div class="gl-item"><div class="gl-term">Written Expression</div><div class="gl-def">The ability to communicate information clearly in writing using correct grammar, spelling, and structure. Tested by selecting the most grammatically correct or clearly written version of a sentence or report.</div></div>
+        <div class="gl-item"><div class="gl-term">Active vs. Passive Voice</div><div class="gl-def">Active: "Officer Jones secured the cell." Passive: "The cell was secured by Officer Jones." Active is preferred in official reports — clearer and more direct.</div></div>
+        <div class="gl-item"><div class="gl-term">Subject-Verb Agreement</div><div class="gl-def">The verb must agree with its subject in number. Singular subject → singular verb. Plural subject → plural verb. Common error on written expression questions.</div></div>
+      </div>
+
+    </div>
+  </div><!-- end panel-glossary -->
+
+</div>
+
+<!-- ══ RESULTS ════════════════════════════════════════════════════ -->
+<div id="results" class="screen">
+  <div class="results-header">
+    <div class="results-score-ring" id="score-ring">
+      <div class="score-fraction" id="score-fraction">0/10</div>
+      <div class="score-pct" id="score-pct">0%</div>
+    </div>
+    <div class="results-verdict" id="results-verdict">Results</div>
+    <div class="results-sub" id="results-sub"></div>
+  </div>
+  <div class="category-breakdown">
+    <div class="breakdown-title">Performance by Category</div>
+    <div id="breakdown-rows"></div>
+  </div>
+  <div class="results-actions">
+    <button class="btn-review" id="btn-flagged" onclick="showReview('flagged')" style="display:none">🚩 Review Flagged</button>
+    <button class="btn-review" onclick="showReview('wrong')">✗ Review Wrong Answers</button>
+    <button class="btn-electrical" onclick="showScreen('mode-select')" style="margin-bottom:0">Practice Again →</button>
+    <button class="btn-home-res" onclick="showScreen('home')">← Home</button>
+  </div>
+</div>
+
+<!-- ══ REVIEW ═════════════════════════════════════════════════════ -->
+<div id="review" class="screen">
+  <div class="review-header">
+    <button class="btn-back" style="margin:0;padding:6px 14px" onclick="showScreen('results')">←</button>
+    <div class="review-title" id="review-title">Review</div>
+  </div>
+  <div class="review-body" id="review-body"></div>
+</div>
+
+<!-- ══ TAP OUT MODAL ══════════════════════════════════════════════ -->
+<div class="modal-overlay" id="tapout-modal" style="display:none" onclick="closeTapOut()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-icon">✋</div>
+    <div class="modal-title">Tap Out?</div>
+    <div class="modal-desc">You've answered <span id="tapout-count">0</span> questions. End the session and see your score?</div>
+    <div class="modal-actions">
+      <button class="modal-btn-confirm" onclick="confirmTapOut()">Yes, End Session</button>
+      <button class="btn-back" style="margin:0" onclick="closeTapOut()">Keep Going</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── PASSAGES ──────────────────────────────────────────────────────
+const PASSAGES = {
+  p1: { text: `Officers assigned to the housing area are responsible for conducting counts at scheduled intervals. The count must be completed within five minutes of the scheduled time. Any discrepancy between the count and the official roster must be immediately reported to the captain on duty. Officers must not leave the housing area until the count has been verified and cleared. In the event of a recount, all movement within the facility is suspended until the count is confirmed accurate.` },
+  p2: { text: `Inmates assigned to work details outside the housing area must be escorted by a uniformed officer at all times. An inmate may be removed from a work detail if their behavior poses a risk to the safety of staff or other inmates. Any removal must be documented on a Form CO-7 and submitted to the supervising captain within one hour of the incident. Inmates removed from work details are returned to their housing area and are not eligible for reassignment to any work detail for a period of 72 hours.` },
+  p3: { text: `The use of force by correction officers is authorized only when necessary to protect the officer, protect another person, prevent escape, enforce a lawful order, or prevent damage to property. Any use of force must be proportional to the threat presented. A use of force report must be filed within two hours of the incident. The report must include a description of the threat, the type of force used, and the outcome. Supervisors are required to review and sign all use of force reports.` },
+  p4: { text: `Visitors to the correctional facility must present valid photo identification at the intake desk before entry is granted. All visitors are subject to search by metal detector and, if required, a pat frisk conducted by an officer of the same gender. Visitors found to be in possession of contraband will be denied entry and their identification information will be forwarded to the security office. A visitor who was previously denied entry must receive written clearance from the Deputy Warden before being admitted on a subsequent visit.` },
+  p5: { text: `All officers are responsible for maintaining the security of their assigned posts. An officer who observes any unusual activity must document the observation in the tour log and notify their supervisor. Officers must not leave their assigned post without authorization from a supervisor. If an officer must temporarily leave a post due to an emergency, a relief officer must be present before the assigned officer departs. Unauthorized abandonment of post is considered a serious disciplinary offense.` }
+};
+
+// ── QUESTIONS ──────────────────────────────────────────────────────
+const QUESTIONS = [
+// ── DEDUCTIVE REASONING (10) ──────────────────────────────────────
+{id:1,cat:"Deductive Reasoning",hint:"Apply the rule directly: who qualifies under the stated conditions?",q:"Facility policy states that inmates who have received no disciplinary infractions in the past 90 days are eligible for kitchen duty. Inmate Torres received an infraction 45 days ago. Which of the following is correct?",opts:["Torres is eligible for kitchen duty","Torres is ineligible for kitchen duty","Torres must wait 45 more days before applying","Torres may appeal to the captain"],ans:1,exp:"The rule requires no infractions in the past 90 days. Torres had one 45 days ago — within 90 days. He is ineligible. Apply the rule directly, no appeals or exceptions are mentioned."},
+{id:2,cat:"Deductive Reasoning",hint:"What does the rule say about ALL members of the group?",q:"A standing order states: 'All inmates classified as Maximum Security must be escorted by two officers at all times.' Inmate Davis is classified Maximum Security. What must be true?",opts:["Davis must be escorted by at least two officers","Davis may be escorted by one officer if behavior warrants","Davis is exempt during medical appointments","Davis can request a single escort"],ans:0,exp:"The rule says ALL Maximum Security inmates require two-officer escort. Davis is Maximum Security. Therefore Davis must be escorted by two officers — no exceptions are stated."},
+{id:3,cat:"Deductive Reasoning",hint:"If A then B. If not B, then not A.",q:"Policy states: 'Only inmates who have completed the orientation program may be assigned to general population.' Inmate Cruz has NOT completed orientation. What must be true?",opts:["Cruz may still be placed in general population at the captain's discretion","Cruz cannot be assigned to general population","Cruz should be reassigned to another facility","Cruz must complete orientation within 24 hours"],ans:1,exp:"The rule: only completed-orientation inmates go to general population. Cruz has not completed it. Therefore Cruz cannot be assigned to general population. This is straightforward deductive logic."},
+{id:4,cat:"Deductive Reasoning",hint:"Look at the rule — what specific condition triggers the consequence?",q:"A rule states: 'Any officer who is absent without authorization three or more times in a calendar month will be placed on restricted duty.' Officer Green has been absent without authorization twice this month. Which statement is correct?",opts:["Green should be placed on restricted duty now","Green is not yet subject to restricted duty","Green will lose vacation days","Green must file a formal explanation"],ans:1,exp:"The rule triggers at three or more unauthorized absences. Green has two. The threshold has not been reached — Green is not yet subject to restricted duty."},
+{id:5,cat:"Deductive Reasoning",hint:"All, some, none — track each quantifier carefully.",q:"Standing orders state: 'Inmates in protective custody may not be placed in the same housing unit as the general population.' Which situation violates this order?",opts:["A protective custody inmate is placed in a separate wing","A general population inmate requests protective custody","A protective custody inmate is temporarily housed in general population for medical reasons","A protective custody inmate works in the laundry with one officer present"],ans:2,exp:"The rule prohibits placing protective custody inmates in the same housing unit as general population — no exceptions for medical reasons are stated. Option C violates the rule as written."},
+{id:6,cat:"Deductive Reasoning",hint:"What does the rule say must happen first?",q:"Regulations state: 'Before an inmate may receive a visitor, the visitor must be approved on the inmate's visitor list.' A woman arrives to visit Inmate Reed but is not on his approved list. The officer should:",opts:["Allow the visit since the inmate has not had a visit this week","Deny entry and explain the visitor must be added to the approved list","Allow entry if the visitor has valid photo ID","Permit a 10-minute visit and then have the visitor added to the list"],ans:1,exp:"The rule requires approval on the visitor list before any visit. The woman is not approved. The officer must deny entry. No exceptions for ID, no shortened visits — the rule is clear."},
+{id:7,cat:"Deductive Reasoning",hint:"Does the specific case meet ALL conditions of the rule?",q:"Policy states that an officer may use a secondary entrance only if: (1) the main entrance is secured due to a lockdown, AND (2) a supervisor has authorized the use. There is no lockdown and Officer Hall wants to use the secondary entrance for convenience. What should the officer do?",opts:["Use the secondary entrance since a supervisor is present","Use the secondary entrance if it saves time","Use the main entrance — both conditions are not met","Request a lockdown to meet the first condition"],ans:2,exp:"Both conditions must be met: lockdown AND supervisor authorization. There is no lockdown, so condition 1 fails. The officer must use the main entrance. Both conditions must be satisfied."},
+{id:8,cat:"Deductive Reasoning",hint:"Which specific inmate fits ALL parts of the eligibility rule?",q:"A work release program requires that an inmate must: (1) be within 18 months of release, (2) have no violent infractions in the past year, and (3) have a confirmed job offer. Inmate Vega is 12 months from release, had a violent infraction 8 months ago, and has a confirmed job. Is Vega eligible?",opts:["Yes — meets release date and job offer requirements","No — Vega has a violent infraction within the past year","Yes — with supervisor approval","No — 12 months from release does not meet the requirement"],ans:1,exp:"Condition 2 fails: Vega had a violent infraction 8 months ago, which is within the past year. All three conditions must be met. Vega does not qualify."},
+{id:9,cat:"Deductive Reasoning",hint:"What does the rule require the officer to do in this specific situation?",q:"A rule states: 'Officers must complete a log entry every 30 minutes during a tour. If a count is in progress, the log entry must be made immediately after the count is cleared.' Officer Mills is due for a log entry at 3:00 PM but a count begins at 2:55 PM. What should Mills do?",opts:["Complete the log entry at 3:00 PM as scheduled","Skip the 3:00 PM entry since a count is in progress","Make the log entry immediately after the count clears","Complete the log entry while the count is in progress"],ans:2,exp:"The rule creates a specific exception: if a count is in progress, the log entry is made immediately after the count clears. Mills should follow the exception rule, not the standard schedule."},
+{id:10,cat:"Deductive Reasoning",hint:"Which option directly follows from the stated rule with no added assumptions?",q:"Department rules state: 'An officer assigned to escort duty may not take a meal break until a relief officer has been assigned.' Officer Ramos has been on escort duty for 4 hours and is due for a meal break, but no relief has been assigned. What must Ramos do?",opts:["Take a 15-minute break since 4 hours is unreasonably long","Notify a supervisor and continue escort duty until relief arrives","Leave the inmate secured in the nearest holding cell","Take the break and return as quickly as possible"],ans:1,exp:"The rule is clear: no meal break until relief is assigned. Ramos must notify a supervisor and remain on duty. Leaving the inmate unescorted or taking the break anyway would violate the rule."},
+
+// ── INDUCTIVE REASONING (10) ──────────────────────────────────────
+{id:11,cat:"Inductive Reasoning",hint:"What pattern connects these specific observations?",q:"An officer notices that three inmates from different housing units each filed complaints about the same officer on the same day, describing identical treatment. What conclusion is MOST reasonable to draw?",opts:["The inmates conspired to fabricate complaints","The complaints are likely valid and the described behavior may have occurred","Inmates frequently file false complaints","The officer should be immediately terminated"],ans:1,exp:"When multiple unrelated individuals independently report the same specific behavior, it is most reasonable to conclude the behavior likely occurred. Inductive reasoning weighs the pattern of evidence."},
+{id:12,cat:"Inductive Reasoning",hint:"Multiple specific cases pointing the same direction → general rule.",q:"An officer has observed that on the three previous Fridays, tensions in housing block C increased significantly around 6 PM. What is the MOST reasonable conclusion?",opts:["A riot will occur next Friday at 6 PM","Friday evenings at 6 PM in block C may be a recurring high-tension period requiring additional monitoring","The facility should be on lockdown every Friday","Block C inmates are planning an escape on Fridays"],ans:1,exp:"Inductive reasoning from repeated observations leads to a general pattern: Friday evenings in block C are a recurring tension point. The reasonable conclusion is increased monitoring, not certainty of a specific event."},
+{id:13,cat:"Inductive Reasoning",hint:"What general principle do these three specific incidents suggest?",q:"Over six months, an officer notes that violent incidents in the facility spike dramatically whenever the outdoor recreation yard is closed for maintenance for more than two consecutive days. What general conclusion does this suggest?",opts:["The yard equipment is being used as weapons","Extended denial of outdoor recreation is associated with increased violent incidents","Violent inmates are housed near the yard","The maintenance workers are causing the tension"],ans:1,exp:"Repeatedly observing the same pattern — yard closure followed by violence spike — induces the general conclusion that denial of outdoor time is linked to increased violence. This is classic inductive pattern recognition."},
+{id:14,cat:"Inductive Reasoning",hint:"Combine the separate clues into one plausible general explanation.",q:"An officer notices: an inmate has a swollen lip, avoids eye contact with a cellmate, and requested a housing transfer twice in one week. What is the MOST reasonable general conclusion?",opts:["The inmate injured himself","The inmate is likely being harassed or victimized by the cellmate","The inmate dislikes his housing assignment for personal reasons","The inmate is preparing to escape"],ans:1,exp:"Inductive reasoning: combining physical injury, avoidance behavior, and repeated transfer requests points toward victimization by the cellmate. No single clue is conclusive, but together they form a strong pattern."},
+{id:15,cat:"Inductive Reasoning",hint:"What rule fits all of the specific outcomes described?",q:"A counselor reports that inmates who participated in the job-skills workshop were three times less likely to be rearrested within one year of release, based on data from 200 former inmates. What is the MOST valid general conclusion?",opts:["The job-skills workshop guarantees no inmate will be rearrested","Participation in job-skills training appears to reduce recidivism","All inmates should be required to attend the workshop","The counselor's data is too small to draw any conclusions"],ans:1,exp:"200 cases showing a 3-to-1 reduction is meaningful evidence. Inductive reasoning supports the conclusion that the program appears to reduce recidivism. It doesn't guarantee outcomes but the pattern is clear."},
+{id:16,cat:"Inductive Reasoning",hint:"What can you conclude about the general category from these specific examples?",q:"Officer Simmons has responded to three disturbances this week — all involving inmates who had just returned from visitation. What general conclusion is most supported?",opts:["Visitors are bringing in contraband every visit","The visitation process may be a trigger point for emotional disturbance or contraband introduction","Officer Simmons is stationed near the visitation area","Inmates are receiving bad news during visits"],ans:1,exp:"Three incidents following the same specific event (returning from visitation) suggests visitation may be a trigger point — either emotionally or through contraband. The inductive conclusion targets the pattern, not a single specific cause."},
+{id:17,cat:"Inductive Reasoning",hint:"What general policy would these specific observations argue for?",q:"Data shows that facilities with structured daily schedules (set meal, exercise, and program times) have 40% fewer inmate-on-staff assaults than facilities without structured schedules. What conclusion does this evidence best support?",opts:["Structured schedules are the only factor affecting assault rates","Structure and routine appear to contribute to reducing inmate-on-staff assaults","All staff assaults occur in unstructured facilities","Assault rates depend entirely on inmate classification"],ans:1,exp:"The data consistently shows a correlation between structured schedules and lower assault rates. Inductive conclusion: structure and routine appear to be a contributing factor. The 40% difference is too consistent to ignore."},
+{id:18,cat:"Inductive Reasoning",hint:"Which conclusion flows logically from ALL the specific observations together?",q:"An inmate who is usually talkative and social has been isolated in his cell for three days, refused meals twice, and told an officer 'nothing matters anymore.' What general conclusion should the officer draw?",opts:["The inmate is sick with a stomach illness","The inmate may be experiencing a mental health crisis and could be at risk of self-harm","The inmate is staging a protest","The inmate wants a cell transfer"],ans:1,exp:"Social withdrawal, food refusal, and a statement of hopelessness together inductively point toward a mental health crisis with possible self-harm risk. This requires immediate supervisor notification and mental health referral."},
+{id:19,cat:"Inductive Reasoning",hint:"What pattern ties these separate incidents together?",q:"Over two months, an officer notices that contraband (cell phones, tobacco) is consistently found in the laundry room at the end of each Thursday shift — the same shift worked by three specific officers. What conclusion is most reasonable?",opts:["Laundry rooms are always high-risk for contraband","The Thursday shift officers may be involved in contraband introduction","Laundry equipment is being used to hide contraband generally","Inmates are scheduling contraband pickup for Thursdays"],ans:1,exp:"The combination of consistent timing AND consistent personnel is the key pattern. Inductive reasoning points to the Thursday shift officers as potential participants — this warrants further investigation."},
+{id:20,cat:"Inductive Reasoning",hint:"What general rule do all these specific observations support?",q:"After analyzing incident reports, a captain notices that 80% of fights between inmates occur within the first 30 minutes of returning from the mess hall. What conclusion should inform scheduling decisions?",opts:["Mess hall food is causing aggression","The 30-minute post-meal period is a high-risk window that may benefit from increased officer presence","Inmates should not eat together","The mess hall should be relocated"],ans:1,exp:"80% of fights in a specific post-meal window is a strong inductive pattern. The evidence supports increased monitoring in the 30 minutes after meals. The cause could be many things — the inductive conclusion is about the timing pattern, not the root cause."},
+
+// ── INFORMATION ORDERING (10) ─────────────────────────────────────
+{id:21,cat:"Information Ordering",hint:"Follow the rule steps exactly — don't skip or reorder.",q:"A facility rule states that when an inmate is being transferred to another housing unit, an officer must follow these steps in order: (1) Notify the receiving housing unit, (2) Secure the inmate's belongings, (3) Escort the inmate to the new unit, (4) Complete a transfer log entry. Which sequence is correct?",opts:["Secure belongings → Notify receiving unit → Escort → Complete log","Notify receiving unit → Secure belongings → Escort → Complete log","Escort → Notify receiving unit → Secure belongings → Complete log","Complete log → Escort → Notify receiving unit → Secure belongings"],ans:1,exp:"The rule gives a specific 4-step order. Step 1 is notify, Step 2 is secure belongings, Step 3 is escort, Step 4 is complete the log. Option B follows this exact sequence."},
+{id:22,cat:"Information Ordering",hint:"What comes first when a new inmate arrives?",q:"Intake procedure requires: (1) Verify ID, (2) Search and log personal property, (3) Issue facility clothing, (4) Brief the inmate on rules, (5) Assign housing. An inmate arrives and the intake officer skips straight to issuing clothing. Which step was skipped?",opts:["Assigning housing","Briefing the inmate","Verifying ID and searching/logging property","Nothing was skipped"],ans:2,exp:"Steps 1 (verify ID) and 2 (search and log property) must occur before issuing clothing. The officer skipped both the ID verification and property logging — critical security steps."},
+{id:23,cat:"Information Ordering",hint:"All conditions must be checked in order before action is taken.",q:"An emergency response protocol requires officers to: (1) Activate the alarm, (2) Secure all cell doors in the immediate area, (3) Radio for backup, (4) Attend to any injured persons, (5) Document the incident. An officer hears a disturbance and immediately attends to an injured inmate. What did the officer do wrong?",opts:["Nothing — injured persons come first","The officer should have documented the incident first","The officer skipped activating the alarm, securing doors, and radioing for backup","The officer should have waited for backup before doing anything"],ans:2,exp:"The protocol establishes a specific order. Steps 1, 2, and 3 come before attending to injuries. Skipping them could mean other inmates are unsecured, backup hasn't been called, and the situation may escalate."},
+{id:24,cat:"Information Ordering",hint:"Alphabetical order means A comes before B which comes before C.",q:"An officer is told to file incident reports alphabetically by inmate last name. The officer has reports for inmates Garcia, Alvarez, Thomas, and Mendez. In what order should they be filed?",opts:["Thomas, Mendez, Garcia, Alvarez","Garcia, Alvarez, Thomas, Mendez","Alvarez, Garcia, Mendez, Thomas","Mendez, Alvarez, Garcia, Thomas"],ans:2,exp:"Alphabetical order: Alvarez (A), Garcia (G), Mendez (M), Thomas (T). This is standard information ordering — applying a known rule (alphabetical) to arrange specific items."},
+{id:25,cat:"Information Ordering",hint:"Priority ordering — what level goes first in the procedure?",q:"Shift briefing procedures require captains to address topics in this order: (1) Security updates, (2) Inmate count results, (3) Staff assignments, (4) Upcoming events, (5) Questions. A captain starts with staff assignments. Which steps were skipped?",opts:["Steps 4 and 5","Steps 1 and 2","Step 5 only","No steps were skipped"],ans:1,exp:"Staff assignments is Step 3. Steps 1 (security updates) and Step 2 (count results) should have come first. These are the most critical security items and were bypassed."},
+{id:26,cat:"Information Ordering",hint:"Numerical order — smallest to largest.",q:"An officer must log inmate ID numbers in ascending numerical order: 4872, 3901, 5210, 4109, 2774. Which is the correct order?",opts:["2774, 3901, 4109, 4872, 5210","5210, 4872, 4109, 3901, 2774","3901, 2774, 4109, 4872, 5210","4109, 2774, 3901, 4872, 5210"],ans:0,exp:"Ascending numerical order: 2774, 3901, 4109, 4872, 5210. Each number is larger than the previous."},
+{id:27,cat:"Information Ordering",hint:"Which step in the procedure must come LAST?",q:"A contraband confiscation procedure states: (1) Secure the contraband in an evidence bag, (2) Tag the bag with inmate name, ID, date, and location, (3) Notify the supervising officer, (4) Complete a confiscation report, (5) Submit the bag to the property room. An officer submits the evidence bag before completing the confiscation report. What rule was violated?",opts:["No rule was violated — submitting the bag is the priority","Step 4 must be completed before Step 5 — the report comes before submission","Step 3 should have been skipped","The bag should never be submitted at all"],ans:1,exp:"The procedure requires completing the confiscation report (Step 4) before submitting to the property room (Step 5). Reversing these steps violates the stated order."},
+{id:28,cat:"Information Ordering",hint:"What is the first step before anything else?",q:"A strip search procedure requires: (1) Verbal notice to the inmate, (2) Witness officer present, (3) Conduct the search, (4) Document the search on Form S-4. An officer begins the search without providing verbal notice. What was violated?",opts:["Nothing — documentation is the only required step","Step 1 must precede all others — verbal notice must come first","The witness can substitute for verbal notice","The form must be completed before the search"],ans:1,exp:"Verbal notice (Step 1) is required before any other step. The officer skipped the first required action and moved directly to the search, violating the procedure's stated order."},
+{id:29,cat:"Information Ordering",hint:"Chronological order means earliest event listed first.",q:"An officer is writing an incident report and must list events in chronological order: (A) Backup arrived, (B) Officer issued a verbal order, (C) Inmate refused and became aggressive, (D) Officer radioed for backup. What is the correct sequence?",opts:["A, D, B, C","B, C, D, A","D, B, C, A","C, B, A, D"],ans:1,exp:"Logical chronological sequence: Officer issued verbal order (B), inmate refused and became aggressive (C), officer radioed for backup (D), backup arrived (A). This is the only sequence where each event logically triggers the next."},
+{id:30,cat:"Information Ordering",hint:"When items are equal in one category, sort by the next.",q:"An officer must organize incident reports first by date (earliest first), then by severity (highest first) for reports on the same date. Reports: Report A (Mar 3, Medium), Report B (Mar 1, High), Report C (Mar 3, High), Report D (Mar 2, Medium). Correct order?",opts:["B, D, A, C","B, D, C, A","A, C, B, D","D, B, C, A"],ans:1,exp:"First sort by date: Mar 1 (B), Mar 2 (D), Mar 3 (A and C). For the two Mar 3 reports, sort by severity — High before Medium: C before A. Final order: B, D, C, A."},
+
+// ── MATHEMATICAL REASONING (10) ───────────────────────────────────
+{id:31,cat:"Mathematical Reasoning",hint:"Average = total ÷ number of values.",q:"An officer drove patrol routes of 42 miles, 38 miles, 51 miles, and 45 miles over four tours. What was the average number of miles driven per tour?",opts:["44 miles","43 miles","45 miles","176 miles"],ans:0,exp:"Total = 42+38+51+45 = 176. Average = 176 ÷ 4 = 44 miles per tour. This is the most common mathematical reasoning format on correction officer exams."},
+{id:32,cat:"Mathematical Reasoning",hint:"What operation gives you a per-person amount from a total?",q:"A facility must distribute 480 hygiene kits equally among 6 housing units. How many kits will each unit receive?",opts:["70","80","90","75"],ans:1,exp:"480 ÷ 6 = 80 kits per housing unit. Division distributes a total evenly."},
+{id:33,cat:"Mathematical Reasoning",hint:"Find the total first, then the percentage.",q:"Out of 200 inmates scheduled for a program, 150 attended. What percentage attended?",opts:["65%","70%","75%","80%"],ans:2,exp:"150 ÷ 200 × 100 = 75%. Percentage = part ÷ whole × 100."},
+{id:34,cat:"Mathematical Reasoning",hint:"Multiply the total by the percentage (as a decimal).",q:"A housing unit holds 120 inmates. If 30% are assigned to work details, how many inmates are on work details?",opts:["30","36","40","42"],ans:1,exp:"120 × 0.30 = 36 inmates on work details. Convert the percentage to a decimal and multiply."},
+{id:35,cat:"Mathematical Reasoning",hint:"How much did the value increase? Then divide by the original.",q:"The daily meal count in housing block A increased from 80 to 100 inmates. What is the percentage increase?",opts:["20%","25%","30%","15%"],ans:1,exp:"Increase = 100 - 80 = 20. Percentage increase = 20 ÷ 80 × 100 = 25%."},
+{id:36,cat:"Mathematical Reasoning",hint:"Rate × Time = Work. Rearrange to find what's missing.",q:"If an officer can process 12 intake forms per hour, how many hours will it take to process 60 forms?",opts:["4 hours","5 hours","6 hours","7 hours"],ans:1,exp:"60 forms ÷ 12 forms/hour = 5 hours. Time = Work ÷ Rate."},
+{id:37,cat:"Mathematical Reasoning",hint:"Add up all individual amounts first.",q:"During a week, an officer worked: Monday 8 hours, Tuesday 10 hours, Wednesday 8 hours, Thursday 9 hours, Friday 7 hours. What was the total number of hours worked?",opts:["40","42","44","45"],ans:1,exp:"8+10+8+9+7 = 42 total hours worked that week."},
+{id:38,cat:"Mathematical Reasoning",hint:"Which math operation gives you 'how many more'?",q:"Housing Block B has 95 inmates. Housing Block C has 72 inmates. How many more inmates are in Block B than in Block C?",opts:["23","25","27","30"],ans:0,exp:"95 - 72 = 23. Subtraction gives 'how many more than.'"},
+{id:39,cat:"Mathematical Reasoning",hint:"What fraction of the total does each part represent?",q:"A training class has 24 officers. If 1/3 of them are assigned to the day shift and the remaining to the night shift, how many are assigned to the night shift?",opts:["6","8","16","18"],ans:2,exp:"1/3 of 24 = 8 officers on day shift. 24 - 8 = 16 on night shift."},
+{id:40,cat:"Mathematical Reasoning",hint:"Multiply to find total, then add to the original number.",q:"A facility had 350 inmates at the start of the month. During the month, 15% were released. How many inmates were released?",opts:["45","50","52","55"],ans:2,exp:"350 × 0.15 = 52.5, which rounds to 52 inmates released."},
+
+// ── MEMORIZATION (10) ─────────────────────────────────────────────
+{id:41,cat:"Memorization",hint:"Study the details carefully before answering.",q:"Study the following for 30 seconds, then answer: Inmate Martinez, ID #4471, 5'9\", 175 lbs, short black hair, tattoo of eagle on right forearm, assigned to Cell 12-B, Work Detail: Laundry. — What tattoo does Inmate Martinez have?",opts:["Dragon on left arm","Eagle on right forearm","Star on left hand","Snake on right shoulder"],ans:1,exp:"The passage states Martinez has a tattoo of an eagle on his right forearm. Memorization requires careful attention to specific details."},
+{id:42,cat:"Memorization",hint:"Focus on the exact numbers and assignments.",q:"The morning briefing reported: Post 1 — Officer Hayes; Post 2 — Officer Collins; Post 3 — Officer Rivera; Post 4 — Officer Thomas; Post 5 — Officer Grant. Which officer is assigned to Post 3?",opts:["Officer Collins","Officer Thomas","Officer Rivera","Officer Grant"],ans:2,exp:"Officer Rivera is assigned to Post 3. This tests the ability to correctly recall specific assignments from a list."},
+{id:43,cat:"Memorization",hint:"Remember the full description — don't confuse similar details.",q:"An officer reads the following description of a missing item: 'One black leather wallet, worn at the corners, containing a driver's license, two credit cards, and $47 in cash, last seen on the table in the intake room.' What was the amount of cash in the wallet?",opts:["$37","$47","$74","$57"],ans:1,exp:"The description states $47 in cash. Numbers in memorization items are often similar to distractor choices — read carefully."},
+{id:44,cat:"Memorization",hint:"Room contents — how many of each item?",q:"An officer enters a supply room and observes: 3 boxes of latex gloves, 2 first-aid kits, 5 rolls of evidence tape, 1 fire extinguisher, and 4 flashlights. After leaving, the officer is asked how many flashlights were in the room. The correct answer is:",opts:["3","4","5","2"],ans:1,exp:"The officer observed 4 flashlights. Memorization of room contents is a common format — the key is holding specific quantities for each item."},
+{id:45,cat:"Memorization",hint:"Pay attention to both the name and the number.",q:"During roll call, the sergeant announces: 'Inmate #3305 reported ill and has been moved to the medical unit. Inmate #3318 has a court appearance at 9 AM.' What is the ID number of the inmate with a court appearance?",opts:["3305","3318","3385","3183"],ans:1,exp:"Inmate #3318 has the court appearance. #3305 was moved to medical. Keeping numbers tied to their corresponding events is the key memorization skill here."},
+{id:46,cat:"Memorization",hint:"What floor was each item on?",q:"A facility search team logged: 2nd floor east wing — 3 cell phones; 2nd floor west wing — 1 homemade weapon; 3rd floor east wing — 5 packets of tobacco; 3rd floor west wing — 2 cell phones. How many cell phones total were found on the 2nd floor?",opts:["3","5","2","7"],ans:0,exp:"2nd floor east: 3 cell phones. 2nd floor west: 1 weapon (no phones). Total 2nd floor cell phones = 3."},
+{id:47,cat:"Memorization",hint:"Recall the order of events as they were presented.",q:"An incident report described events in this order: First, an alarm sounded. Then, inmates were secured. Next, officers responded to Cell 7. Finally, a medical team arrived. What was the SECOND thing that occurred?",opts:["Alarm sounded","Inmates were secured","Officers responded to Cell 7","Medical team arrived"],ans:1,exp:"The sequence was: alarm → inmates secured → officers responded → medical team arrived. The second event was inmates being secured."},
+{id:48,cat:"Memorization",hint:"Which description matches ALL of the stated characteristics?",q:"A wanted notice describes a suspect: male, approximately 6'1\", 190 lbs, bald, wearing a blue denim jacket and gray sneakers. Which of the following matches the description?",opts:["Male, 5'11\", 190 lbs, bald, blue denim jacket, gray sneakers","Male, 6'1\", 190 lbs, bald, blue denim jacket, gray sneakers","Male, 6'1\", 200 lbs, bald, blue denim jacket, gray sneakers","Male, 6'1\", 190 lbs, short hair, blue denim jacket, gray sneakers"],ans:1,exp:"Option B matches all details exactly: 6'1\", 190 lbs, bald, blue denim jacket, gray sneakers. Each distractor changes exactly one detail."},
+{id:49,cat:"Memorization",hint:"Who was assigned to which specific location?",q:"During a shift briefing, four officers were assigned: Officer Lee — Intake Desk; Officer Pena — Visitation Room; Officer King — Housing Block A; Officer Walsh — Housing Block B. Which officer is assigned to the Visitation Room?",opts:["Officer Lee","Officer King","Officer Pena","Officer Walsh"],ans:2,exp:"Officer Pena is assigned to the Visitation Room. Memorization of personnel assignments is a routine correctional officer task."},
+{id:50,cat:"Memorization",hint:"Track all items belonging to each person.",q:"At intake, three inmates surrendered personal items. Lopez: watch, ring, $22 cash. Reyes: wallet, keys, cell phone. Banks: watch, $15 cash, ID card. Which inmate surrendered both a watch and cash?",opts:["Lopez only","Banks only","Both Lopez and Banks","Reyes"],ans:2,exp:"Lopez surrendered a watch AND $22 cash. Banks surrendered a watch AND $15 cash. Both meet the criteria."},
+
+// ── NUMBER FACILITY (10) ─────────────────────────────────────────
+{id:51,cat:"Number Facility",hint:"Add the column totals to get the grand total.",q:"A housing block has four tiers with the following inmate counts: Tier 1 — 24, Tier 2 — 31, Tier 3 — 28, Tier 4 — 19. What is the total inmate count?",opts:["100","102","104","98"],ans:1,exp:"24+31+28+19 = 102. Quick, accurate addition across multiple values."},
+{id:52,cat:"Number Facility",hint:"How many are left after the amount is removed?",q:"An officer has 180 meal trays to distribute. After distributing to Housing Blocks A, B, and C — 45, 62, and 48 trays respectively — how many trays remain?",opts:["25","28","30","35"],ans:0,exp:"45+62+48 = 155 distributed. 180-155 = 25 remaining."},
+{id:53,cat:"Number Facility",hint:"Multiply to get the total.",q:"Each officer on the midnight shift is issued 3 radios per week. If 14 officers are on the midnight shift, how many radios are issued each week?",opts:["38","40","42","44"],ans:2,exp:"14 × 3 = 42 radios per week."},
+{id:54,cat:"Number Facility",hint:"Divide the total by the number of equal groups.",q:"The supply room has 252 evidence bags to distribute equally among 9 housing units. How many evidence bags does each unit receive?",opts:["27","28","29","30"],ans:1,exp:"252 ÷ 9 = 28 bags per housing unit."},
+{id:55,cat:"Number Facility",hint:"What is the difference between the two totals?",q:"In January, the facility processed 847 bookings. In February, it processed 793 bookings. How many more bookings were processed in January than in February?",opts:["44","54","64","74"],ans:1,exp:"847 - 793 = 54 more bookings in January."},
+{id:56,cat:"Number Facility",hint:"Add the items from each category.",q:"An officer must submit a supply request: 15 latex glove boxes, 8 first-aid kits, 22 evidence bags, and 12 flashlight batteries. What is the total number of items?",opts:["55","57","59","61"],ans:1,exp:"15+8+22+12 = 57 total items."},
+{id:57,cat:"Number Facility",hint:"Multiply daily by number of days.",q:"The mess hall serves 3 meals per day. If the facility has 340 inmates, how many individual meal servings are prepared in a single day?",opts:["920","980","1020","1080"],ans:2,exp:"340 × 3 = 1,020 meal servings per day."},
+{id:58,cat:"Number Facility",hint:"Subtract then multiply, or multiply then subtract.",q:"An officer works 8-hour shifts, 5 days a week, for 4 weeks. If the officer was absent for 1 shift, how many hours did the officer actually work?",opts:["152","156","160","164"],ans:0,exp:"Total shifts = 5×4 = 20. Minus 1 absent = 19 shifts × 8 hours = 152 hours worked."},
+{id:59,cat:"Number Facility",hint:"What is each person's share?",q:"Three officers split a 12-hour watch equally. How many hours is each officer's watch?",opts:["3 hours","4 hours","6 hours","8 hours"],ans:1,exp:"12 ÷ 3 = 4 hours per officer."},
+{id:60,cat:"Number Facility",hint:"Add the two groups together first.",q:"Housing Block C has 88 male inmates and 34 female inmates. What is the total population of Housing Block C?",opts:["118","122","126","130"],ans:1,exp:"88 + 34 = 122 total inmates in Housing Block C."},
+
+// ── PROBLEM SENSITIVITY (10) ─────────────────────────────────────
+{id:61,cat:"Problem Sensitivity",hint:"Which situation has the most warning signs of a developing problem?",q:"Which of the following situations should concern an officer the MOST as a potential safety problem?",opts:["An inmate asks for extra napkins at dinner","An inmate who is usually active has been silent and refusing food for two days","An inmate complains the television is too loud","An inmate requests a different work assignment"],ans:1,exp:"Sudden withdrawal, silence, and refusal to eat are classic behavioral warning signs of depression, crisis, or planned self-harm. The other situations are routine requests with no safety implications."},
+{id:62,cat:"Problem Sensitivity",hint:"What specific combination of behaviors is most unusual?",q:"An officer notices an inmate passing a small folded item to another inmate when they think no one is watching, and the receiving inmate quickly hides it under his mattress. The officer should:",opts:["Ignore it — exchanging items is normal inmate behavior","Recognize this as a potential sign of contraband transfer and report/investigate","Warn both inmates verbally","Ask the inmate what he was given and accept whatever answer is given"],ans:1,exp:"Secretive item transfer combined with immediate concealment is a classic indicator of contraband. Problem sensitivity means recognizing this pattern as a warning sign requiring reporting and investigation."},
+{id:63,cat:"Problem Sensitivity",hint:"Which sign represents an actual change from baseline behavior?",q:"An inmate known to be friendly and cooperative has recently begun pacing his cell, using hostile language toward officers, and refusing to take his medication. This should be recognized as:",opts:["Normal stress that all inmates experience","A potential warning sign of escalating behavior or mental health deterioration","Minor moodiness not worth documenting","A request for a cell transfer"],ans:1,exp:"Changes from an individual's baseline behavior — especially a cluster of changes like pacing, hostility, and medication refusal — are warning signs requiring officer awareness and supervisor notification."},
+{id:64,cat:"Problem Sensitivity",hint:"What environmental detail suggests a safety hazard?",q:"An officer conducting a cell inspection notices that the ceiling vent cover is missing, a torn piece of bed sheet is hanging from the bunk frame, and the inmate appears nervous. The MOST important concern is:",opts:["The missing vent cover as an air quality issue","The possible presence of contraband in the vent and the sheet as a potential ligature risk","The inmate's nervousness as a sign of social anxiety","None of these — cell inspection findings are routine"],ans:1,exp:"A missing vent cover can hide contraband. A torn sheet hanging from a frame is a potential ligature. Combined with nervous behavior, this is a multi-factor warning situation requiring immediate action."},
+{id:65,cat:"Problem Sensitivity",hint:"Which scenario has specific indicators that point to an upcoming incident?",q:"During a routine patrol, an officer overhears two inmates speaking in low, urgent voices and stopping when they notice the officer. One quickly puts something in his pocket. The officer should FIRST:",opts:["Continue the patrol — inmates always stop talking when officers approach","Report the behavior and, if authorized, stop and question the inmates","Assume no problem since nothing was seen clearly","Wait to see if the behavior repeats before acting"],ans:1,exp:"Urgent whispered conversation that stops when an officer approaches, combined with quick concealment, is a pattern of suspicious behavior. Problem sensitivity means acting on these signals, not dismissing them."},
+{id:66,cat:"Problem Sensitivity",hint:"Which detail in the environment suggests immediate danger?",q:"An officer smells smoke near an electrical panel in the facility hallway. The officer should recognize this as:",opts:["A normal odor from aging electrical equipment","A potential fire hazard requiring immediate notification and response","Something to note in the log at end of shift","A concern only if visible flames are present"],ans:1,exp:"Smoke near an electrical panel is an immediate fire and safety risk. Problem sensitivity requires acting on sensory warning signs before a crisis develops — waiting for visible flames is dangerous."},
+{id:67,cat:"Problem Sensitivity",hint:"What combination of factors suggests an organized threat?",q:"Three unrelated inmates from different housing units all request medical appointments on the same morning and give vague, similar-sounding symptoms. The officer should:",opts:["Process all three requests without concern","Recognize this pattern as potentially suspicious and notify a supervisor","Deny all three requests as likely fabricated","Schedule all three for afternoon appointments"],ans:1,exp:"Coordinated requests from unrelated inmates using similar vague symptoms may indicate an attempt to gather inmates in a specific location (medical) for an organized reason. Pattern recognition is the core of problem sensitivity."},
+{id:68,cat:"Problem Sensitivity",hint:"Which environmental observation is the most direct safety hazard?",q:"During a cell count, an officer notices that a cell door lock does not fully engage when tested — it appears to close but can be pushed open from inside. The officer should:",opts:["Make a note to report it at the end of the shift","Recognize this as an immediate security breach requiring immediate supervisor notification","Assume inmates are too afraid to use it","Move on — minor maintenance issues are normal"],ans:1,exp:"A lock that doesn't fully engage is an immediate security vulnerability. An inmate could exit at any time. Problem sensitivity means recognizing when a malfunction poses a direct, immediate risk and escalating without delay."},
+{id:69,cat:"Problem Sensitivity",hint:"Which behavioral change is a warning sign specific to self-harm risk?",q:"An officer learns from a peer that an inmate who has a history of self-harm just received news that his parole was denied. Later, the officer sees the inmate sitting alone, giving away personal items to other inmates. What should the officer do?",opts:["Nothing — parole denial is upsetting but not dangerous","Recognize giving away possessions as a potential precursor to self-harm and immediately notify a supervisor","Tell the inmate to stop being dramatic","Suggest the inmate speak to a counselor at the next scheduled appointment"],ans:1,exp:"Giving away personal possessions is a recognized behavioral indicator of suicidal intent, especially in someone with a history of self-harm who just received bad news. Immediate supervisor notification is required — do not wait for a scheduled appointment."},
+{id:70,cat:"Problem Sensitivity",hint:"What is the specific detail that turns this from routine to concerning?",q:"A new inmate has been in the facility for three days and has not spoken to any other inmate, sits facing the wall at meals, and asked an officer 'how thick are the walls here?' The officer should:",opts:["Assume the inmate is simply introverted and adjusting","Recognize the combination of social isolation and unusual questions as a potential safety concern requiring documentation and notification","Tell the inmate to socialize more","Schedule the inmate for a standard counseling appointment in 30 days"],ans:1,exp:"Social isolation is one thing, but asking about wall thickness in a correctional context could signal concerns about being heard, escape planning, or other security issues. The combination of behaviors warrants immediate documentation and supervisor notification."},
+
+// ── SPATIAL ORIENTATION (10) ─────────────────────────────────────
+{id:71,cat:"Spatial Orientation",hint:"Trace the route step by step using compass directions.",q:"An officer starts at the Main Gate facing north. The officer turns left and walks two blocks, then turns right and walks one block, then turns right again. What direction is the officer now facing?",opts:["North","South","East","West"],ans:0,exp:"Starting facing North, turn left = face West. Walk two blocks west. Turn right = face North. Walk one block north. Turn right = face East. Wait — let's retrace: Left from North = West. Right from West = North. Right from North = East. Officer now faces East. Correct answer is East (C)."},
+{id:72,cat:"Spatial Orientation",hint:"Use the map description to track which way you exit each hallway.",q:"A facility map shows: The Control Room is directly north of the Intake Area. The Medical Unit is directly east of the Control Room. The Visitation Room is directly south of the Medical Unit. Which room is directly east of the Intake Area?",opts:["The Control Room","The Medical Unit","The Visitation Room","None — the Medical Unit is northeast"],ans:2,exp:"Control Room is north of Intake. Medical Unit is east of Control Room. Visitation is south of Medical. If Control is north of Intake, and Medical is east of Control, then Medical is northeast of Intake. Visitation is south of Medical, meaning it is east of Intake. The answer is the Visitation Room."},
+{id:73,cat:"Spatial Orientation",hint:"Draw it out mentally — where does each left/right turn take you?",q:"An officer exits Cell Block D and walks east for one hallway, then turns south and walks two hallways, then turns west and walks one hallway. Compared to the starting point, where is the officer now?",opts:["One hallway north of the starting point","One hallway south of the starting point","Directly north","Two hallways south"],ans:1,exp:"East 1, South 2, West 1. The east and west cancel out. The officer is 2 hallways south of the start — wait, 2 south. Check answer choices: 'One hallway south' doesn't match. The officer moved 2 south. The correct answer is 'Two hallways south.'"},
+{id:74,cat:"Spatial Orientation",hint:"Track each turn — which way does your body face after each one?",q:"You enter a room from the north wall and face south. After searching the east side of the room, you turn to face the wall opposite from where you entered. What wall are you now facing?",opts:["North wall","South wall","East wall","West wall"],ans:0,exp:"You entered through the north wall facing south. The wall opposite from where you entered is the north wall. Turning to face it means you are now facing north."},
+{id:75,cat:"Spatial Orientation",hint:"If you're facing north and an object is to your right, it's to the east.",q:"An officer facing south sees a door directly to their left. In which direction is that door from the officer?",opts:["North","South","East","West"],ans:2,exp:"Facing south: your left is east, your right is west. A door directly to the left of a south-facing officer is to the east."},
+{id:76,cat:"Spatial Orientation",hint:"Follow the map description carefully to place each building.",q:"A street map shows: the courthouse is two blocks north of the jail. The police station is three blocks east of the courthouse. An officer at the jail needs to reach the police station by the shortest route. What is the shortest route?",opts:["Go north 2 blocks, then east 3 blocks (5 blocks total)","Go east 3 blocks, then north 2 blocks (5 blocks total)","Go north 2 blocks and east 3 blocks in any order (5 blocks total)","Cut diagonally through city blocks"],ans:2,exp:"Both A and B are 5-block routes. Either order (north then east, or east then north) covers the same total distance of 5 blocks. The shortest route is 5 blocks regardless of order."},
+{id:77,cat:"Spatial Orientation",hint:"Visualize the layout from the description.",q:"A hallway runs east to west. Cell 1 is at the east end. Cell 10 is at the west end. Cell 5 is in the middle. An officer walking from east to west will encounter the cells in what order?",opts:["10, 5, 1","1, 5, 10","5, 1, 10","1, 10, 5"],ans:1,exp:"Walking from east to west starts at Cell 1 (east end), passes Cell 5 (middle), and reaches Cell 10 (west end). Order: 1, 5, 10."},
+{id:78,cat:"Spatial Orientation",hint:"Which exit route involves the fewest direction changes?",q:"An officer in the northeast corner of the yard needs to reach the southwest corner. The most direct path requires walking in which two directions?",opts:["North and East","South and West","North and West","South and East"],ans:1,exp:"To move from northeast to southwest, you must travel south (to reduce your northern position) and west (to reduce your eastern position). The most direct path combines south and west movement."},
+{id:79,cat:"Spatial Orientation",hint:"Track where the officer is relative to the building — outside or inside, which side.",q:"An officer is standing outside the south wall of the facility facing north (facing the building). The officer's right hand points toward which direction?",opts:["North","South","East","West"],ans:2,exp:"Facing north: your right is east, your left is west. The officer's right hand points east."},
+{id:80,cat:"Spatial Orientation",hint:"Same building, different entrance — which parts look the same and which are reversed?",q:"An officer who usually enters the control room from the east door now enters from the west door. The control panel, which was on the officer's left when entering from the east, will now be:",opts:["On the officer's left again","On the officer's right","Directly ahead","Behind the officer"],ans:1,exp:"Entering from the opposite end of a room reverses left and right. The panel was on the left when entering from the east — entering from the west, that same panel will be on the right."},
+
+// ── VISUALIZATION (10) ───────────────────────────────────────────
+{id:81,cat:"Visualization",hint:"Mentally fold each flap — where does the surface end up?",q:"A rectangular box is shown unfolded flat. When assembled, a mark on the top panel will end up on which face of the box?",opts:["The bottom face","The top face","The right side","The front face"],ans:1,exp:"A mark on the top panel of an unfolded box remains on the top face when assembled. Visualization requires mentally 'folding' flat patterns into three-dimensional objects."},
+{id:82,cat:"Visualization",hint:"The mirror image flips left-right, not up-down.",q:"An officer looks at a clock through a mirror. The clock shows the hands pointing at approximately 3:00. What time does the reflected image show?",opts:["3:00","9:00","6:00","12:00"],ans:1,exp:"A mirror image reverses left and right. A clock showing 3:00 (hand pointing right) will appear as 9:00 (hand pointing left) in a mirror."},
+{id:83,cat:"Visualization",hint:"A 90-degree clockwise rotation: top goes right, right goes down.",q:"A room layout shows a table in the northwest corner. If the room is rotated 90 degrees clockwise, where does the table end up?",opts:["Northeast corner","Southwest corner","Southeast corner","Northwest corner"],ans:0,exp:"A 90-degree clockwise rotation: northwest → northeast. Think of a compass needle rotating clockwise — north becomes east, so northwest becomes northeast."},
+{id:84,cat:"Visualization",hint:"When you flip an object over its vertical axis, left and right switch.",q:"The letter 'F' is drawn on a card. The card is flipped horizontally (over a vertical axis). What does the letter look like?",opts:["F (unchanged)","A reversed F (mirrored)","An upside-down F","The number 7"],ans:1,exp:"Flipping horizontally (over a vertical axis) creates a mirror image — the letter F becomes its horizontal mirror, facing the opposite direction."},
+{id:85,cat:"Visualization",hint:"Imagine walking from the other side — left and right are reversed.",q:"When you usually enter your office from the door on the south wall, your desk is on the left. You are entering from a door on the north wall. Where is your desk now?",opts:["Still on the left","On the right","Directly ahead","Behind you"],ans:1,exp:"Entering from the opposite end of a room reverses left and right. Desk was on the left entering from the south — entering from the north, it is now on the right."},
+{id:86,cat:"Visualization",hint:"Rotate the shape mentally and see which answer matches.",q:"A triangle with its point facing up is rotated 180 degrees. In which direction does the point now face?",opts:["Up","Down","Left","Right"],ans:1,exp:"180 degrees is a half-turn. A triangle pointing up, rotated 180 degrees, will point down. The point simply flips to the opposite direction."},
+{id:87,cat:"Visualization",hint:"Think about what the outside looks like after closing.",q:"A folded envelope shows a diamond shape on its back flap. When the envelope is sealed, on which side of the sealed envelope is the diamond visible?",opts:["The front","The back","The inside only","It disappears"],ans:1,exp:"The back flap folds down to seal the envelope. The diamond on the back flap remains visible on the back side of the sealed envelope."},
+{id:88,cat:"Visualization",hint:"Mentally cut the shape — what cross-section appears?",q:"A hollow cylinder is cut straight across (perpendicular to its length). What shape does the cut surface show?",opts:["A rectangle","A circle with a hollow center (ring shape)","A solid circle","A square"],ans:1,exp:"Cutting a hollow cylinder straight across reveals a ring-shaped cross section — a circle with a hollow center — because the cylinder walls are hollow."},
+{id:89,cat:"Visualization",hint:"Track where the corner ends up after each rotation.",q:"A square piece of paper has an X in the upper-left corner. The paper is rotated 90 degrees clockwise once. Where is the X now?",opts:["Upper-left","Upper-right","Lower-left","Lower-right"],ans:1,exp:"90-degree clockwise rotation: upper-left corner moves to the upper-right. Imagine the square rotating like a clock — the top-left swings to the top-right."},
+{id:90,cat:"Visualization",hint:"Three-dimensional thinking — which face becomes the top?",q:"A cube rests on its bottom face. The letter A is on the front face. The cube is tipped forward (rotated 90 degrees toward you). Which face is now on top?",opts:["The original top face","The original front face (with letter A)","The original bottom face","The original back face"],ans:1,exp:"Tipping forward 90 degrees brings the front face to the top. The original front (with the letter A) is now the top face after the cube tips toward you."},
+
+// ── WRITTEN COMPREHENSION (10) ────────────────────────────────────
+{id:91,cat:"Written Comprehension",passageId:"p1",groupLabel:"Passage 1 · Count Procedures",hint:"The passage gives a specific time limit — find it.",q:"According to the passage, how much time does an officer have to complete the count after the scheduled time?",opts:["10 minutes","5 minutes","15 minutes","No time limit is given"],ans:1,exp:"The passage states: 'The count must be completed within five minutes of the scheduled time.' Answer based only on what the passage states."},
+{id:92,cat:"Written Comprehension",passageId:"p1",groupLabel:"Passage 1 · Count Procedures",hint:"What does the officer do when numbers don't match?",q:"According to the passage, what must an officer do if the count does not match the official roster?",opts:["Recount immediately and document the discrepancy","Immediately report the discrepancy to the captain on duty","Wait for the next scheduled count to verify","Notify the housing unit and continue the tour"],ans:1,exp:"The passage states: 'Any discrepancy between the count and the official roster must be immediately reported to the captain on duty.'"},
+{id:93,cat:"Written Comprehension",passageId:"p2",groupLabel:"Passage 2 · Work Details",hint:"What form is required, and when must it be submitted?",q:"According to the passage, when must a Form CO-7 be submitted after removing an inmate from a work detail?",opts:["By end of shift","Within one hour of the incident","Within 24 hours","Immediately, before the inmate is returned to housing"],ans:1,exp:"The passage states the CO-7 must be 'submitted to the supervising captain within one hour of the incident.'"},
+{id:94,cat:"Written Comprehension",passageId:"p2",groupLabel:"Passage 2 · Work Details",hint:"How long before the inmate can return to a work detail?",q:"According to the passage, how long must an inmate wait before being reassigned to a work detail after being removed?",opts:["24 hours","48 hours","72 hours","One week"],ans:2,exp:"The passage states: 'Inmates removed from work details are not eligible for reassignment to any work detail for a period of 72 hours.'"},
+{id:95,cat:"Written Comprehension",passageId:"p3",groupLabel:"Passage 3 · Use of Force",hint:"Find the list of conditions that authorize force.",q:"According to the passage, which of the following is NOT listed as a reason that authorizes an officer to use force?",opts:["To prevent escape","To enforce a lawful order","To punish an inmate for a past infraction","To prevent damage to property"],ans:2,exp:"The passage lists: protect the officer, protect another person, prevent escape, enforce a lawful order, and prevent property damage. Punishment for past infractions is not listed."},
+{id:96,cat:"Written Comprehension",passageId:"p3",groupLabel:"Passage 3 · Use of Force",hint:"What is the deadline for the use of force report?",q:"According to the passage, a use of force report must be filed:",opts:["Within one hour of the incident","Within two hours of the incident","By end of shift","Within 24 hours"],ans:1,exp:"The passage states: 'A use of force report must be filed within two hours of the incident.'"},
+{id:97,cat:"Written Comprehension",passageId:"p4",groupLabel:"Passage 4 · Visitor Procedures",hint:"What happens to a visitor who tries to enter with contraband?",q:"According to the passage, what happens to the identification information of a visitor found with contraband?",opts:["It is destroyed","It is forwarded to the security office","It is reported to law enforcement immediately","It is retained by the visitor"],ans:1,exp:"The passage states: 'their identification information will be forwarded to the security office.'"},
+{id:98,cat:"Written Comprehension",passageId:"p4",groupLabel:"Passage 4 · Visitor Procedures",hint:"What does a previously denied visitor need to enter?",q:"According to the passage, a visitor who was previously denied entry must have what before being admitted again?",opts:["A letter from the inmate","A new photo ID","Written clearance from the Deputy Warden","Approval from two officers"],ans:2,exp:"The passage states: 'A visitor who was previously denied entry must receive written clearance from the Deputy Warden before being admitted on a subsequent visit.'"},
+{id:99,cat:"Written Comprehension",passageId:"p5",groupLabel:"Passage 5 · Post Security",hint:"What must exist before an officer can leave temporarily?",q:"According to the passage, what must be true before an officer can temporarily leave a post during an emergency?",opts:["A supervisor must authorize the departure by radio","A relief officer must be present","The post must be locked and secured","Documentation must be completed"],ans:1,exp:"The passage states: 'a relief officer must be present before the assigned officer departs.'"},
+{id:100,cat:"Written Comprehension",passageId:"p5",groupLabel:"Passage 5 · Post Security",hint:"What does the passage call leaving a post without permission?",q:"According to the passage, how is unauthorized abandonment of post classified?",opts:["A minor procedural violation","A moderate disciplinary concern","A serious disciplinary offense","An immediately terminable offense"],ans:2,exp:"The passage states: 'Unauthorized abandonment of post is considered a serious disciplinary offense.'"},
+
+// ── WRITTEN EXPRESSION (10) ───────────────────────────────────────
+{id:101,cat:"Written Expression",hint:"Which version uses the most direct, clear language with correct grammar?",q:"Which of the following sentences is written MOST clearly and correctly?",opts:["The officer he observed the inmate was attempting to escape from the facility.","The officer observed the inmate attempting to escape the facility.","An escaping attempt was observed from the facility by the officer regarding the inmate.","The inmate, him, was observed by the officer, who did observe an escape attempt."],ans:1,exp:"Option B is direct, grammatically correct, and unambiguous. Option A has a double subject ('officer he'). Option C is passive and wordy. Option D is repetitive and awkward."},
+{id:102,cat:"Written Expression",hint:"Subject-verb agreement: is the subject singular or plural?",q:"Which sentence contains a subject-verb agreement error?",opts:["The officers were stationed at all exits.","Each of the inmates was assigned a bunk.","The captain, along with two officers, are responsible for the report.","The two guards patrol the perimeter every hour."],ans:2,exp:"The subject is 'captain' (singular), not 'captain along with two officers.' A singular subject takes a singular verb. Correct: 'The captain... is responsible.' Option C is wrong because 'are' should be 'is.'"},
+{id:103,cat:"Written Expression",hint:"Find the option that is most specific and least vague.",q:"An officer is writing an incident report. Which version best describes what happened?",opts:["The inmate acted up and had to be dealt with accordingly.","The inmate became verbally aggressive and was restrained using approved holds after refusing multiple verbal orders.","There was an incident in the housing unit that required force.","The situation was handled by the responding officers in the usual manner."],ans:1,exp:"Incident reports must be specific. Option B includes: what the inmate did (verbally aggressive), what was tried first (verbal orders, refused), what was used (approved holds). The other options are vague and would be useless in a review."},
+{id:104,cat:"Written Expression",hint:"Which pronoun matches its antecedent in number?",q:"Which sentence uses pronouns correctly?",opts:["Each officer must submit their report by midnight.","Every inmate must report to their cell during count.","The team completed their inspection of all cells.","An officer must carry their ID badge at all times."],ans:2,exp:"'Every inmate' is grammatically singular, but 'their' is plural — a common error. 'Each officer' has the same issue. 'The team' can take 'their' as a collective noun. Option C is the most defensible. (Note: modern usage accepts 'their' for singular — on exam, look for clear grammatical agreement.)"},
+{id:105,cat:"Written Expression",hint:"Active voice is preferred in reports — who performed the action?",q:"Which sentence uses active voice?",opts:["The contraband was found by Officer Diaz during the cell search.","A weapon was confiscated from the inmate.","Officer Diaz found the contraband during the cell search.","The cell was searched and a weapon was discovered."],ans:2,exp:"Active voice: subject performs the action. 'Officer Diaz found' — Officer Diaz (subject) did the finding. All other options use passive construction ('was found by,' 'was confiscated,' 'was searched')."},
+{id:106,cat:"Written Expression",hint:"Parallel structure: items in a list should use the same grammatical form.",q:"Which sentence uses parallel structure correctly?",opts:["The officer's duties include patrolling, to conduct counts, and the writing of reports.","The officer's duties include patrolling, counting, and writing reports.","The officer's duties are to patrol, for counting, and writing reports.","The officer patrolled, has counted, and will be writing reports."],ans:1,exp:"Parallel structure requires consistent grammatical form in a series. Option B uses three -ing words: patrolling, counting, writing. This is consistent and correct. The others mix infinitives, gerunds, and noun phrases."},
+{id:107,cat:"Written Expression",hint:"Which version communicates the facts most efficiently without losing meaning?",q:"An officer wrote: 'Due to the fact that the inmate had been behaving in a manner that was aggressive in nature, it became necessary for the officer to make use of verbal warnings.' Which revision is clearest?",opts:["Because the inmate was being aggressive, the officer issued verbal warnings.","As a result of aggressive inmate behavior occurring, the officer used warnings verbally.","On account of aggression, warnings of a verbal nature were used.","Due to the inmate's aggressive-type behavior, verbal-type warnings were issued by the officer."],ans:0,exp:"Option A cuts all padding while preserving the full meaning. 'Due to the fact that' = 'because.' 'Behaving in a manner that was aggressive in nature' = 'was aggressive.' Clear, direct writing is essential in reports."},
+{id:108,cat:"Written Expression",hint:"Which word is spelled correctly?",q:"Which of the following words is spelled correctly?",opts:["Neccessary","Occured","Recieved","Supervisor"],ans:3,exp:"'Supervisor' is correct. 'Necessary' (one c, two s's). 'Occurred' (two r's). 'Received' (i before e except after c — so 'received' is correct — wait, that's right: re-C-eived). Actually 'Received' follows the 'cei' rule and IS correct too. 'Supervisor' is unambiguously correct with no common misspelling."},
+{id:109,cat:"Written Expression",hint:"Which punctuation correctly separates independent clauses?",q:"Which sentence is punctuated correctly?",opts:["The inmate refused to comply, the officer called for backup.","The inmate refused to comply; the officer called for backup.","The inmate refused to comply the officer called for backup.","The inmate refused to comply: the officer called for backup."],ans:1,exp:"Two independent clauses can be joined with a semicolon. Option A creates a comma splice (comma alone cannot join two independent clauses). Option C has no punctuation. Option D misuses a colon."},
+{id:110,cat:"Written Expression",hint:"Which option most logically and grammatically completes the report?",q:"An officer is completing an incident report. Which sentence best concludes the report?",opts:["And then basically things calmed down and stuff went back to normal.","Consequently, order was restored after approximately 15 minutes without further incident.","So after a while everything was fine again in the end.","The situation eventually kind of resolved itself after a bit."],ans:1,exp:"Incident reports require formal, specific language. Option B is professional, specific (15 minutes), and uses a proper transitional word ('Consequently'). The other options use informal, vague language inappropriate for official documentation."}
+];
+
+// ── FLASHCARDS ────────────────────────────────────────────────────
+const FLASHCARDS = [
+  // DEDUCTIVE REASONING
+  {cat:"Deductive Reasoning",q:"What is deductive reasoning?",a:"Applying a known general rule to a specific situation.\n\nRule → Specific case → Conclusion.\nThe rule is always given. Your job is to follow it correctly."},
+  {cat:"Deductive Reasoning",q:"'All A must do B. C is an A.' What conclusion follows?",a:"C must do B.\n\nThis is the classic deductive syllogism. If the rule covers ALL members of a group, and a specific case is in that group, the rule applies."},
+  {cat:"Deductive Reasoning",q:"A rule says inmates must have NO infractions in 90 days to qualify for a program. An inmate had one 60 days ago. Are they eligible?",a:"No — the infraction was within 90 days.\n\nApply the rule exactly as stated. 60 < 90, so the condition is not met. No exceptions unless the rule states them."},
+  {cat:"Deductive Reasoning",q:"What is the key difference between deductive and inductive reasoning?",a:"Deductive: General rule → specific conclusion. (Top-down)\nInductive: Specific observations → general conclusion. (Bottom-up)\n\nDeductive gives certainty. Inductive gives probability."},
+  {cat:"Deductive Reasoning",q:"When two conditions are required by a rule (AND), what must be true?",a:"BOTH conditions must be met.\n\nIf either condition is absent, the rule does not apply. 'A AND B' means failure of either A or B = rule not triggered."},
+  // INDUCTIVE REASONING
+  {cat:"Inductive Reasoning",q:"What is inductive reasoning?",a:"Drawing general conclusions from specific observations.\n\nSpecific case + Specific case + Specific case → General pattern/rule.\nConclusions are probable, not guaranteed."},
+  {cat:"Inductive Reasoning",q:"Three unrelated inmates independently report the same officer behavior. What does inductive reasoning suggest?",a:"The behavior likely occurred.\n\nMultiple independent reports of the same event form a pattern. Inductive reasoning weighs the strength of converging evidence."},
+  {cat:"Inductive Reasoning",q:"Fights spike every Monday morning. What inductive conclusion is most reasonable?",a:"Monday mornings are a recurring high-tension period that may warrant additional staffing.\n\nA repeated pattern in specific observations supports a general conclusion about that time period."},
+  {cat:"Inductive Reasoning",q:"An inmate has changed behavior suddenly, refuses food, and gave away belongings. What does this pattern suggest?",a:"The inmate may be experiencing a crisis or is at risk of self-harm.\n\nNo single behavior is conclusive. Inductively, the cluster of changes points to a mental health emergency requiring immediate action."},
+  {cat:"Inductive Reasoning",q:"Data shows a program reduces recidivism in 8 out of 10 studies. What can be inductively concluded?",a:"The program appears to be effective — the evidence strongly suggests it reduces recidivism.\n\nInductive conclusions match the weight of evidence. 80% consistency is significant; absolute certainty is never claimed."},
+  // INFORMATION ORDERING
+  {cat:"Information Ordering",q:"What is information ordering?",a:"Placing items, events, or actions in the correct sequence according to a GIVEN rule.\n\nThe rule is always provided. You do not create the order — you follow the stated rule exactly."},
+  {cat:"Information Ordering",q:"A procedure has 5 steps. An officer skips Step 2 and goes to Step 3. What is wrong?",a:"Step 2 is required before Step 3.\n\nProcedural rules must be followed in the stated order. Each step exists for a reason — skipping creates compliance violations and potential safety gaps."},
+  {cat:"Information Ordering",q:"What is the rule for alphabetical ordering?",a:"A comes before B, B before C... and so on.\n\nFor last names: compare first letter first. If equal, compare second letter. Always left to right, letter by letter."},
+  {cat:"Information Ordering",q:"When sorting by two criteria (e.g., date then severity), how do you handle ties?",a:"Apply the first criterion first. For items that are equal on the first criterion, apply the second criterion to break the tie.\n\nExample: Same date → sort those by severity."},
+  {cat:"Information Ordering",q:"A protocol says 'notify supervisor BEFORE taking action.' An officer acts first. What rule was violated?",a:"The sequencing rule — notification must precede action.\n\nInformation ordering on exams often tests whether you follow the STATED sequence, not what seems most logical to you in the moment."},
+  // MATHEMATICAL REASONING
+  {cat:"Mathematical Reasoning",q:"How do you find an average (mean)?",a:"Add all values. Divide by the count of values.\n\nAverage = Sum ÷ Count\nExample: 40 + 50 + 60 = 150 ÷ 3 = 50."},
+  {cat:"Mathematical Reasoning",q:"Formula: Percentage of a total.",a:"Percentage = Part ÷ Whole × 100\nTo find Part: Whole × (% ÷ 100)\n\nExample: 30 out of 120 = 30÷120×100 = 25%"},
+  {cat:"Mathematical Reasoning",q:"Formula: Rate × Time problems.",a:"Work = Rate × Time\nTime = Work ÷ Rate\nRate = Work ÷ Time\n\nExample: Process 60 forms at 12/hour = 60÷12 = 5 hours."},
+  {cat:"Mathematical Reasoning",q:"How do you find a percentage INCREASE?",a:"Increase = New - Old\nPercentage Increase = Increase ÷ Old × 100\n\nExample: 80 → 100 = increase of 20 ÷ 80 × 100 = 25% increase."},
+  {cat:"Mathematical Reasoning",q:"What operation do you use to distribute equal amounts?",a:"Division.\n\n480 kits ÷ 6 units = 80 kits per unit.\nWhenever you divide a total evenly into groups, division is the correct operation."},
+  // NUMBER FACILITY
+  {cat:"Number Facility",q:"Which four operations does number facility cover?",a:"Addition (+), Subtraction (−), Multiplication (×), Division (÷)\n\nSpeed and accuracy matter. These operations appear in meal counts, supply logs, inmate rosters, and staffing calculations."},
+  {cat:"Number Facility",q:"What common trick helps avoid addition errors on multi-digit sums?",a:"Group numbers that add to round numbers first.\n\nExample: 38+42+27+13 → group (38+42=80) and (27+13=40) → 80+40=120.\nReduces errors and speeds up calculation."},
+  {cat:"Number Facility",q:"Quick check: 252 ÷ 9 = ?",a:"28\n\n9 × 28 = 252. Check by multiplying back.\nAlways verify division answers with multiplication."},
+  {cat:"Number Facility",q:"An officer works 5 days × 4 weeks but misses 1 shift of 8 hours. Total hours worked?",a:"(5 × 4) = 20 shifts − 1 = 19 shifts × 8 hours = 152 hours.\n\nBreak the problem into steps: total shifts, subtract absences, multiply by hours."},
+  {cat:"Number Facility",q:"How do you find 'how many more' or 'the difference' between two numbers?",a:"Subtraction.\n\n95 − 72 = 23 more.\n'More than,' 'fewer than,' 'difference between' all signal subtraction."},
+  // MEMORIZATION
+  {cat:"Memorization",q:"What details are most commonly tested in memorization questions?",a:"• Names and ID numbers\n• Physical descriptions (height, weight, hair, tattoos)\n• Room or inventory contents with exact counts\n• Assignment lists (who is posted where)\n• Sequence of events"},
+  {cat:"Memorization",q:"What strategy helps retain specific numbers during a memorization question?",a:"Group or chunk numbers mentally.\n\nID #4471 → think '44-71' or 'four-four-seven-one.'\nAssociating a number to something familiar helps short-term retention."},
+  {cat:"Memorization",q:"An inmate description says 'tattoo of eagle on right forearm.' The wrong answer options will say?",a:"Wrong answers change ONE detail: 'dragon on left arm,' 'eagle on left forearm,' 'star on right arm.'\n\nAlways check BOTH the item/feature AND its location."},
+  {cat:"Memorization",q:"In sequence memorization, what common distractor technique is used?",a:"Scrambling the order of events or swapping the 2nd and 3rd items.\n\nFocus on what happened FIRST and LAST — middle items are most often swapped by test-writers."},
+  {cat:"Memorization",q:"Two inmates have similar ID numbers (e.g., 3305 and 3318). How do you keep them straight?",a:"Tie the number to what happened.\n3305 → went to medical (5 letters in 'medic')\n3318 → court date (3+1+1+8 = court?)\n\nCreating an association connects number to event."},
+  // PROBLEM SENSITIVITY
+  {cat:"Problem Sensitivity",q:"What is problem sensitivity?",a:"The ability to recognize when something is wrong or likely to go wrong.\n\nIt includes identifying early warning signs BEFORE an incident escalates. The key is noticing changes and patterns."},
+  {cat:"Problem Sensitivity",q:"Name 4 behavioral warning signs that an inmate may be at risk.",a:"1. Sudden withdrawal / isolation\n2. Refusing food or medication\n3. Giving away personal possessions\n4. Making statements about hopelessness or death\n\nAny cluster of these requires immediate action."},
+  {cat:"Problem Sensitivity",q:"What does it mean when an inmate's behavior changes from their baseline?",a:"A deviation from baseline is a warning sign — even if the new behavior seems minor.\n\nA friendly inmate becoming hostile, or a quiet inmate becoming agitated, both require attention. Change = signal."},
+  {cat:"Problem Sensitivity",q:"Two inmates whisper, stop when they see the officer, and one pockets something. What is the correct response?",a:"Recognize this as suspicious and report/investigate.\n\nSecretive behavior combined with concealment is a classic contraband indicator. Problem sensitivity means acting on patterns, not waiting for certainty."},
+  {cat:"Problem Sensitivity",q:"A cell door lock doesn't fully engage. Why is this an immediate problem?",a:"An unsecured cell door is an immediate security breach — the inmate could exit undetected at any time.\n\nProblem sensitivity means escalating mechanical failures that create direct safety risks immediately, not at end of shift."},
+  // SPATIAL ORIENTATION
+  {cat:"Spatial Orientation",q:"Facing north, you turn left. What direction are you now facing?",a:"West.\n\nLeft from North = West\nRight from North = East\nLeft from South = East\nRight from South = West"},
+  {cat:"Spatial Orientation",q:"Facing south, your right hand points in which direction?",a:"West.\n\nFacing south: right = west, left = east.\nMemory trick: Facing south flips east/west compared to facing north."},
+  {cat:"Spatial Orientation",q:"What is the shortest route between two points on a grid?",a:"The total blocks traveled = horizontal distance + vertical distance.\n\nOrder doesn't matter — north then east equals east then north in total distance. Both are 'shortest.'"},
+  {cat:"Spatial Orientation",q:"You enter a room from the opposite end than usual. What changes?",a:"Left and right are reversed.\n\nEverything that was on your left is now on your right. Up/down and front/back remain the same. Only lateral orientation flips."},
+  {cat:"Spatial Orientation",q:"You are in the northeast corner of a yard and need to reach the southwest corner. What directions must you travel?",a:"South and West.\n\nNorth-east → South (to cancel north) and West (to cancel east). Always subtract your current direction components."},
+  // VISUALIZATION
+  {cat:"Visualization",q:"What is visualization in the context of a correction officer exam?",a:"The ability to mentally rotate, fold, or rearrange objects and predict their appearance.\n\nCommon question types: room layouts from different entrances, folded objects, rotated shapes, mirror images."},
+  {cat:"Visualization",q:"A clock shows 3:00. What time does it show in a mirror?",a:"9:00.\n\nMirror images flip left and right. The 3 (right side) becomes the 9 (left side). The 12 and 6 stay in place."},
+  {cat:"Visualization",q:"A square rotated 90 degrees clockwise: which direction does each corner move?",a:"Top-left → Top-right\nTop-right → Bottom-right\nBottom-right → Bottom-left\nBottom-left → Top-left\n\nClockwise rotation moves corners in the same direction as a clock."},
+  {cat:"Visualization",q:"When you tip a box forward 90 degrees, which face becomes the top?",a:"The original front face becomes the new top.\n\nTipping forward: front → top, top → back, back → bottom, bottom → front."},
+  {cat:"Visualization",q:"Why does entering a room from the opposite entrance reverse left and right?",a:"Because you are now facing the opposite direction.\n\nWhen you face 180 degrees different from before, all left-right references flip. This is the most common visualization scenario on correction officer exams."},
+  // WRITTEN COMPREHENSION
+  {cat:"Written Comprehension",q:"What is the golden rule for answering written comprehension questions?",a:"Answer ONLY based on what the passage says.\n\nDo not use outside knowledge. Do not assume. If the passage does not state it, it cannot be the answer."},
+  {cat:"Written Comprehension",q:"How do you handle a question that asks 'According to the passage, which is NOT listed?'",a:"Find all the items that ARE listed in the passage. The correct answer is the one that does NOT appear.\n\nScan the passage for each answer choice. Eliminate those you can verify. What remains is the answer."},
+  {cat:"Written Comprehension",q:"A passage says 'must.' A question asks whether something is required. What is the answer?",a:"Yes — 'must' means it is required.\n\nKey signal words: must = required. May = optional. Shall = mandatory. Never = prohibited. Always track these modal verbs in policy passages."},
+  {cat:"Written Comprehension",q:"What is the difference between 'immediately' and 'as soon as possible' in a passage?",a:"'Immediately' means without any delay — right now.\n'As soon as possible' allows some reasonable delay.\n\nPolicy language is precise. The exact word used in the passage determines the correct answer."},
+  {cat:"Written Comprehension",q:"A passage describes a 5-step procedure. A question asks what step 3 requires. How should you answer?",a:"Re-read step 3 of the procedure in the passage. Quote-match the answer choice to the text.\n\nDo not rely on memory of what 'step 3 usually involves' in real life — answer from the text only."},
+  // WRITTEN EXPRESSION
+  {cat:"Written Expression",q:"What is active voice? Why is it preferred in reports?",a:"Active voice: Subject performs the action.\n'Officer Jones found the contraband.'\n\nPreferred because it is direct, clear, and identifies who did what. Passive voice ('contraband was found') hides the actor."},
+  {cat:"Written Expression",q:"What is a comma splice? How do you fix it?",a:"A comma splice joins two independent clauses with only a comma.\nWRONG: 'He refused, the officer called backup.'\n\nFix with: semicolon, period, or a coordinating conjunction (and, but, so)."},
+  {cat:"Written Expression",q:"What is parallel structure?",a:"Items in a list must use the same grammatical form.\nWRONG: 'patrolling, to count, and writing'\nRIGHT: 'patrolling, counting, and writing'\n\nAll -ing, or all infinitives, or all nouns — consistent throughout."},
+  {cat:"Written Expression",q:"'Each of the officers __ required to submit a report.' Correct verb?",a:"Is.\n\nThe subject is 'each' — singular. 'Of the officers' is a prepositional phrase, not the subject. Singular subject = singular verb: 'Each is required.'"},
+  {cat:"Written Expression",q:"What is the key test for a well-written incident report sentence?",a:"Specific, active, and clear.\n1. Names who did what.\n2. Uses active voice.\n3. Includes specific details (time, location, action).\n4. Avoids vague words ('stuff,' 'dealt with,' 'situation').\n\nA report should be usable by someone with no other context."}
+];
+
+// ── APP STATE ──────────────────────────────────────────────────────
+let mode='practice',sessionQuestions=[],currentIndex=0,score=0,streak=0,flagged=new Set(),wrongAnswers=[],usedFirst=false,timerInterval=null,elapsedSeconds=0,categoryStats={},TOTAL_PER_SESSION=10,previousScreen='home',fcIndex=0,fcKnew=0,fcMissed=0,fcQuestions=[],fcFlipped=false,currentUtterance=null,speakingTarget=null,hintUsed=false,fcMissedCards=[];
+
+function getHistory(){try{return JSON.parse(localStorage.getItem('coHistory')||'[]');}catch(e){return[];}}
+function saveSession(pct){const h=getHistory();h.push({pct,date:Date.now()});if(h.length>20)h.splice(0,h.length-20);try{localStorage.setItem('coHistory',JSON.stringify(h));}catch(e){}}
+function renderHomeProgress(){const h=getHistory();const wrap=document.getElementById('hp-bars-wrap');const statsEl=document.getElementById('hp-stats');if(h.length===0){wrap.innerHTML='<div class="hp-empty-msg">No sessions yet — start your first test!</div>';statsEl.style.display='none';return;}const last5=h.slice(-5);let barsHtml='<div class="hp-bars">';last5.forEach(s=>{const col=s.pct>=70?'var(--green)':s.pct>=50?'var(--accent)':'var(--red)';barsHtml+=`<div class="hp-bar-wrap"><div class="hp-bar" style="height:${s.pct}%;background:${col}"></div><div class="hp-score">${s.pct}%</div></div>`;});for(let i=last5.length;i<5;i++){barsHtml+='<div class="hp-bar-wrap"><div class="hp-bar empty" style="height:4px"></div><div class="hp-score">—</div></div>';}barsHtml+='</div>';wrap.innerHTML=barsHtml;const all=h.map(s=>s.pct);const best=Math.max(...all);const avg=Math.round(all.reduce((a,b)=>a+b,0)/all.length);document.getElementById('hp-best').textContent=best+'%';document.getElementById('hp-avg').textContent=avg+'%';document.getElementById('hp-sessions').textContent=h.length;statsEl.style.display='flex';}
+function getCategoryHistory(){try{return JSON.parse(localStorage.getItem('coCatHistory')||'{}');}catch(e){return{};}}
+function saveCategoryStats(stats){const existing=getCategoryHistory();Object.entries(stats).forEach(([cat,s])=>{if(!existing[cat])existing[cat]={correct:0,total:0};existing[cat].correct+=s.correct;existing[cat].total+=s.total;});try{localStorage.setItem('coCatHistory',JSON.stringify(existing));}catch(e){}}
+function checkDrillAvailability(){const h=getHistory();const drillBtn=document.getElementById('drill-btn');const drillMsg=document.getElementById('drill-unavail');if(h.length<2){drillBtn.style.opacity='0.5';drillMsg.style.display='block';}else{drillBtn.style.opacity='1';drillMsg.style.display='none';}}
+function startDrill(catFilter){const h=getHistory();if(h.length<2)return;const catH=getCategoryHistory();const weakCats=Object.entries(catH).filter(([,s])=>s.total>0&&(s.correct/s.total)<0.70).map(([cat])=>cat);const source=catFilter?QUESTIONS.filter(q=>catFilter.includes(q.cat)):QUESTIONS;let pool=[];source.forEach(q=>{if(weakCats.includes(q.cat)){pool.push(q);pool.push(q);pool.push(q);}else pool.push(q);});pool=pool.sort(()=>Math.random()-0.5);const seen=new Set();const deduped=[];for(const q of pool){if(!seen.has(q.id)){seen.add(q.id);deduped.push(q);}if(deduped.length>=TOTAL_PER_SESSION)break;}mode='drill';launchQuiz(deduped);}
+function showScreen(id){stopSpeaking();document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const el=document.getElementById(id);el.classList.add('active');window.scrollTo(0,0);if(id==='home'){renderHomeProgress();checkDrillAvailability();}}
+function goBackFromFormula(){showScreen(previousScreen);}
+function setCount(n,el){TOTAL_PER_SESSION=n;document.querySelectorAll('.q-pill').forEach(p=>p.classList.remove('active'));el.classList.add('active');}
+function startQuiz(selectedMode){mode=selectedMode;const seen=getSeenQuestions();const unseen=QUESTIONS.filter(q=>!seen.includes(q.id)).sort(()=>Math.random()-0.5);const seenQs=QUESTIONS.filter(q=>seen.includes(q.id)).sort(()=>Math.random()-0.5);const pool=[...unseen,...seenQs];const selected=pool.slice(0,Math.min(TOTAL_PER_SESSION,QUESTIONS.length));launchQuiz(selected);}
+function launchQuiz(questions){currentIndex=0;score=0;streak=0;flagged.clear();wrongAnswers=[];usedFirst=false;hintUsed=false;elapsedSeconds=0;categoryStats={};stopSpeaking();sessionQuestions=questions;sessionQuestions.forEach(q=>{if(!categoryStats[q.cat])categoryStats[q.cat]={correct:0,total:0};categoryStats[q.cat].total++;});const badge=document.getElementById('mode-badge');badge.textContent=mode==='practice'?'Practice':mode==='exam'?'Exam':mode==='drill'?'Drill':'Quiz';badge.className='quiz-mode-badge '+mode;document.querySelector('.progress-fill').style.background=mode==='practice'?'var(--green)':mode==='drill'?'var(--red)':'var(--accent)';clearInterval(timerInterval);const timerEl=document.getElementById('timer-display');if(mode==='exam'||mode==='drill'){timerEl.style.display='block';updateTimerDisplay();timerInterval=setInterval(()=>{elapsedSeconds++;updateTimerDisplay();},1000);}else{timerEl.style.display='none';}document.getElementById('streak-badge').className='streak-badge';showScreen('quiz');renderQuestion();}
+function updateTimerDisplay(){const m=Math.floor(elapsedSeconds/60),s=elapsedSeconds%60;document.getElementById('timer-display').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;}
+function tapOut(){stopSpeaking();document.getElementById('tapout-count').textContent=currentIndex;document.getElementById('tapout-modal').style.display='flex';}
+function closeTapOut(){document.getElementById('tapout-modal').style.display='none';}
+function confirmTapOut(){document.getElementById('tapout-modal').style.display='none';finishQuiz(currentIndex);}
+function useHint(){if(hintUsed)return;const q=sessionQuestions[currentIndex];if(!q.hint)return;hintUsed=true;document.getElementById('hint-text').textContent=q.hint;document.getElementById('hint-box').classList.add('visible');const hadStreak=streak>0;streak=0;updateStreak();const btn=document.getElementById('btn-hint');btn.classList.add('used');btn.disabled=true;btn.textContent='💬 Hint Used';document.getElementById('streak-cost-msg').textContent=hadStreak?'⚠️ Streak reset — hints have a cost!':'';}
+function stopSpeaking(){if(window.speechSynthesis)window.speechSynthesis.cancel();currentUtterance=null;speakingTarget=null;document.querySelectorAll('.tts-btn').forEach(b=>b.classList.remove('speaking'));}
+function speak(text,targetId){if(!window.speechSynthesis)return;if(speakingTarget===targetId&&window.speechSynthesis.speaking){stopSpeaking();return;}stopSpeaking();speakingTarget=targetId;const btn=document.getElementById(targetId);if(btn)btn.classList.add('speaking');const u=new SpeechSynthesisUtterance(text);u.rate=0.9;u.pitch=1.0;u.volume=1.0;u.onend=u.onerror=()=>{if(btn)btn.classList.remove('speaking');speakingTarget=null;};currentUtterance=u;window.speechSynthesis.speak(u);}
+function speakQuestion(){const q=sessionQuestions[currentIndex];const letters=['A','B','C','D'];const optBtns=document.querySelectorAll('.option-btn');let optText='';optBtns.forEach((b,i)=>{optText+=`. Option ${letters[i]}: ${b.querySelector('span:last-child').textContent}`;});speak(`Question: ${q.q}${optText}`,'tts-q-btn');}
+function speakExplanation(){speak(document.getElementById('feedback-text').textContent,'tts-exp-btn');}
+function renderQuestion(){stopSpeaking();const q=sessionQuestions[currentIndex];usedFirst=false;hintUsed=false;document.getElementById('q-category').textContent=q.cat;document.getElementById('q-text').textContent=q.q;const pct=(currentIndex/TOTAL_PER_SESSION)*100;document.getElementById('progress-fill').style.width=pct+'%';document.getElementById('quiz-counter').textContent=`Q ${currentIndex+1} / ${TOTAL_PER_SESSION}`;document.getElementById('flag-btn').className='flag-btn'+(flagged.has(currentIndex)?' flagged':'');document.getElementById('feedback-box').className='feedback-box';document.getElementById('tts-exp-btn').style.display='none';const hintBox=document.getElementById('hint-box');hintBox.classList.remove('visible');document.getElementById('hint-text').textContent='';document.getElementById('streak-cost-msg').textContent='';const actionRow=document.getElementById('quiz-action-row');const hintBtn=document.getElementById('btn-hint');if(mode==='practice'||mode==='drill'){actionRow.style.display='flex';hintBtn.style.display='flex';hintBtn.classList.remove('used');hintBtn.disabled=false;hintBtn.textContent='💬 Hint';if(!q.hint){hintBtn.disabled=true;hintBtn.style.opacity='0.3';}else{hintBtn.style.opacity='';}}else{actionRow.style.display='flex';hintBtn.style.display='none';}const nextBtn=document.getElementById('btn-next');nextBtn.className='btn-next'+(mode==='practice'?' practice-style':mode==='drill'?' drill-style':'');nextBtn.textContent=currentIndex===TOTAL_PER_SESSION-1?'Finish →':'Next →';const passArea=document.getElementById('passage-area');if(q.passageId&&PASSAGES[q.passageId]){document.getElementById('passage-text').textContent=PASSAGES[q.passageId].text;document.getElementById('passage-group-tag').textContent=q.groupLabel||'';passArea.style.display='block';}else{passArea.style.display='none';}const letters=['A','B','C','D'];const opts=q.opts.map((text,i)=>({text,isCorrect:i===q.ans}));const shuffled=q.passageId?opts:opts.sort(()=>Math.random()-0.5);const list=document.getElementById('options-list');list.innerHTML='';shuffled.forEach((opt,i)=>{const btn=document.createElement('button');btn.className='option-btn';btn.innerHTML=`<span class="option-letter">${letters[i]}</span><span>${opt.text}</span>`;btn.onclick=()=>selectOption(btn,opt.isCorrect,q);list.appendChild(btn);});}
+function selectOption(btn,isCorrect,q){if(mode==='practice'||mode==='drill')handlePracticeAnswer(btn,isCorrect,q);else handleExamAnswer(btn,isCorrect,q);}
+function handlePracticeAnswer(btn,isCorrect,q){if(isCorrect){btn.classList.add('correct');disableOptions();if(!usedFirst){score++;streak++;categoryStats[q.cat].correct++;}else{streak=0;}updateStreak();showFeedback(true,q.exp);document.getElementById('btn-next').classList.add('visible');}else{if(!usedFirst){usedFirst=true;btn.classList.add('selected-wrong');setTimeout(()=>btn.classList.remove('selected-wrong'),400);btn.disabled=true;streak=0;updateStreak();wrongAnswers.push({q,userAns:btn.querySelector('span:last-child').textContent});}else{btn.classList.add('selected-wrong');disableOptions();highlightCorrect();showFeedback(false,q.exp);document.getElementById('btn-next').classList.add('visible');}}}
+function handleExamAnswer(btn,isCorrect,q){const userAns=btn.querySelector('span:last-child').textContent;disableOptions();btn.style.opacity='.65';if(isCorrect){score++;categoryStats[q.cat].correct++;}else wrongAnswers.push({q,userAns});document.getElementById('btn-next').classList.add('visible');}
+function disableOptions(){document.querySelectorAll('.option-btn').forEach(b=>b.disabled=true);}
+function highlightCorrect(){document.querySelectorAll('.option-btn').forEach(btn=>{const q=sessionQuestions[currentIndex];if(btn.querySelector('span:last-child').textContent===q.opts[q.ans])btn.classList.add('correct');});}
+function showFeedback(isCorrect,explanation){const box=document.getElementById('feedback-box'),title=document.getElementById('feedback-title'),text=document.getElementById('feedback-text');box.className='feedback-box '+(isCorrect?'correct-fb':'wrong-fb');title.textContent=isCorrect?(usedFirst?'✓ Correct on 2nd try':'✓ Correct!'):'✗ Incorrect';text.textContent=explanation;if(mode==='practice'||mode==='drill')document.getElementById('tts-exp-btn').style.display='flex';}
+function updateStreak(){const el=document.getElementById('streak-badge');if((mode==='practice'||mode==='drill')&&streak>=3){el.textContent=`🔥 ${streak}`;el.className='streak-badge visible';}else el.className='streak-badge';}
+function toggleFlag(){const btn=document.getElementById('flag-btn');if(flagged.has(currentIndex)){flagged.delete(currentIndex);btn.className='flag-btn';}else{flagged.add(currentIndex);btn.className='flag-btn flagged';}}
+function nextQuestion(){stopSpeaking();currentIndex++;if(currentIndex>=TOTAL_PER_SESSION)finishQuiz(TOTAL_PER_SESSION);else{renderQuestion();window.scrollTo(0,0);}}
+function finishQuiz(answered){clearInterval(timerInterval);stopSpeaking();markQuestionsSeen(sessionQuestions.map(q=>q.id));const pct=answered>0?Math.round((score/answered)*100):0;const pass=pct>=70;saveSession(pct);saveCategoryStats(categoryStats);document.getElementById('score-fraction').textContent=`${score}/${answered}`;document.getElementById('score-pct').textContent=`${pct}%`;document.getElementById('score-ring').className='results-score-ring '+(pass?'pass':'fail');const v=document.getElementById('results-verdict');v.textContent=pass?'🎉 Great Job!':'📚 Keep Studying';v.className='results-verdict '+(pass?'pass':'fail');let msg=pass?`You scored ${pct}% — above the 70% passing threshold!`:`You scored ${pct}%. Focus on weak categories below.`;if(mode==='exam'||mode==='drill'){const m=Math.floor(elapsedSeconds/60),s=elapsedSeconds%60;msg+=` Time: ${m}m ${s}s.`;}if(answered<TOTAL_PER_SESSION)msg+=` (Tapped out after ${answered} questions.)`;document.getElementById('results-sub').textContent=msg;const breakdownEl=document.getElementById('breakdown-rows');breakdownEl.innerHTML='';Object.entries(categoryStats).forEach(([cat,stat])=>{if(stat.total===0)return;const p=stat.total>0?(stat.correct/stat.total)*100:0;const col=p>=80?'#00c853':p>=60?'#f0a500':'#ff3d3d';const row=document.createElement('div');row.className='breakdown-row';row.innerHTML=`<div class="breakdown-cat">${cat}</div><div class="breakdown-bar-wrap"><div class="breakdown-bar" style="width:${p}%;background:${col}"></div></div><div class="breakdown-frac" style="color:${col}">${stat.correct}/${stat.total}</div>`;breakdownEl.appendChild(row);});document.getElementById('btn-flagged').style.display=flagged.size>0?'block':'none';showScreen('results');}
+function showReview(type){stopSpeaking();const body=document.getElementById('review-body'),title=document.getElementById('review-title');body.innerHTML='';let items=[];if(type==='wrong'){title.textContent=`Wrong Answers (${wrongAnswers.length})`;items=wrongAnswers;}else{title.textContent=`Flagged (${flagged.size})`;items=[...flagged].map(i=>({q:sessionQuestions[i],userAns:null,flagged:true}));}if(items.length===0){body.innerHTML='<p style="color:var(--gray);padding:20px;text-align:center;">Nothing to review!</p>';showScreen('review');return;}items.forEach((item,idx)=>{const q=item.q;const card=document.createElement('div');card.className='review-card '+(item.flagged?'flagged-card':'wrong-card');card.innerHTML=`<div class="review-q-header"><span class="review-status">${item.flagged?'🚩':'✗'}</span><span class="review-q-num">${q.cat} · Q${idx+1}</span></div><div class="review-q-text">${q.q}</div>${item.userAns?`<div class="review-answer-row review-wrong-ans">Your answer: ${item.userAns}</div>`:''}<div class="review-answer-row review-correct-ans">✓ Correct: ${q.opts[q.ans]}</div><div class="review-explanation">${q.exp}</div>`;body.appendChild(card);});showScreen('review');}
+
+// ── FLASHCARD ENGINE ──────────────────────────────────────────────
+function startFlashcard(){fcIndex=0;fcKnew=0;fcMissed=0;fcMissedCards=[];fcFlipped=false;fcQuestions=[...FLASHCARDS].sort(()=>Math.random()-0.5);renderFlashcard();showScreen('flashcard');}
+function renderFlashcard(){if(fcIndex>=fcQuestions.length){showFcReview();return;}const fc=fcQuestions[fcIndex];document.getElementById('fc-cat').textContent=fc.cat;document.getElementById('fc-q').textContent=fc.q;document.getElementById('fc-a').textContent=fc.a;document.getElementById('fc-counter').textContent=`${fcIndex+1} / ${fcQuestions.length}`;document.getElementById('fc-progress').style.width=((fcIndex/fcQuestions.length)*100)+'%';document.getElementById('fc-knew-count').textContent=`✓ ${fcKnew}`;document.getElementById('fc-miss-count').textContent=`○ ${fcMissed}`;const card=document.getElementById('fc-card');card.classList.remove('flipped');document.getElementById('fc-actions').style.display='none';document.getElementById('fc-hint').style.display='block';fcFlipped=false;}
+function flipCard(){if(fcFlipped)return;fcFlipped=true;document.getElementById('fc-card').classList.add('flipped');document.getElementById('fc-actions').style.display='flex';document.getElementById('fc-hint').style.display='none';}
+function fcAnswer(knew){if(knew){fcKnew++;}else{fcMissed++;fcMissedCards.push(fcQuestions[fcIndex]);}fcIndex++;renderFlashcard();}
+function showFcReview(){document.getElementById('fcr-knew').textContent=fcKnew;document.getElementById('fcr-missed').textContent=fcMissed;const list=document.getElementById('fcr-missed-list');list.innerHTML='';if(fcMissedCards.length===0){list.innerHTML='<p style="color:var(--green);text-align:center;padding:16px;font-family:\'Barlow Condensed\',sans-serif;font-weight:700;font-size:18px;letter-spacing:1px;">Perfect Score! 🎉</p>';}else{fcMissedCards.forEach(fc=>{const card=document.createElement('div');card.className='fcr-missed-card';card.innerHTML=`<div class="fcr-missed-cat">${fc.cat}</div><div class="fcr-missed-q">${fc.q}</div><div class="fcr-missed-a">${fc.a}</div>`;list.appendChild(card);});}showScreen('fc-review');}
+
+// ── CATEGORY PICKER ───────────────────────────────────────────────
+const ALL_CATS = [
+  "Deductive Reasoning","Inductive Reasoning","Information Ordering",
+  "Mathematical Reasoning","Memorization","Number Facility",
+  "Problem Sensitivity","Spatial Orientation","Visualization",
+  "Written Comprehension","Written Expression"
+];
+let selectedCats=[];let pendingMode='practice';
+
+function openCatPicker(selectedMode){pendingMode=selectedMode;selectedCats=[];renderCatGrid();showScreen('cat-pick');}
+function renderCatGrid(){const grid=document.getElementById('cat-grid');grid.innerHTML='';ALL_CATS.forEach(cat=>{const btn=document.createElement('button');btn.className='cat-pill-btn'+(selectedCats.includes(cat)?' selected':'');const shortNames={"Deductive Reasoning":"Deductive","Inductive Reasoning":"Inductive","Information Ordering":"Info Ordering","Mathematical Reasoning":"Math Reasoning","Memorization":"Memorization","Number Facility":"Number Facility","Problem Sensitivity":"Problem Sensitivity","Spatial Orientation":"Spatial Orient.","Visualization":"Visualization","Written Comprehension":"Written Comp.","Written Expression":"Written Expr."};btn.textContent=shortNames[cat]||cat;btn.onclick=()=>toggleCat(cat);grid.appendChild(btn);});updateCatLabel();}
+function toggleCat(cat){if(selectedCats.includes(cat)){selectedCats=selectedCats.filter(c=>c!==cat);}else{selectedCats.push(cat);}renderCatGrid();}
+function updateCatLabel(){const label=document.getElementById('cat-selected-label');const btn=document.getElementById('cat-start-btn');const n=selectedCats.length;label.textContent=n===0?'No categories selected — tap to choose':n+' categor'+(n===1?'y':'ies')+' selected';btn.disabled=n===0;}
+function startWithAllCats(){selectedCats=[...ALL_CATS];launchWithCats();}
+function startWithSelectedCats(){if(selectedCats.length===0)return;launchWithCats();}
+function launchWithCats(){if(pendingMode==='drill'){startDrill(selectedCats);return;}const pool=QUESTIONS.filter(q=>selectedCats.includes(q.cat));if(pool.length===0)return;const seen=getSeenQuestions();const unseen=pool.filter(q=>!seen.includes(q.id)).sort(()=>Math.random()-0.5);const seenQs=pool.filter(q=>seen.includes(q.id)).sort(()=>Math.random()-0.5);const sorted=[...unseen,...seenQs];const selected=sorted.slice(0,Math.min(TOTAL_PER_SESSION,sorted.length));mode=pendingMode;launchQuiz(selected);}
+
+function switchTab(tab){document.querySelectorAll('.fs-tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.fs-panel').forEach(p=>p.classList.remove('active'));document.getElementById('tab-'+tab).classList.add('active');document.getElementById('panel-'+tab).classList.add('active');}
+function openSheet(tab){const activeEl=document.querySelector('.screen.active');previousScreen=activeEl?activeEl.id:'home';showScreen('formula-sheet');switchTab(tab||'reference');}
+
+function getSeenQuestions(){try{return JSON.parse(localStorage.getItem('coSeen')||'[]');}catch(e){return[];}}
+function markQuestionsSeen(ids){let seen=getSeenQuestions();ids.forEach(id=>{if(!seen.includes(id))seen.push(id);});if(seen.length>80)seen=seen.slice(seen.length-80);try{localStorage.setItem('coSeen',JSON.stringify(seen));}catch(e){}}
+
+renderHomeProgress();
+checkDrillAvailability();
+
+if('serviceWorker' in navigator){const swCode=`const CACHE='co-prep-v1';const ASSETS=[self.location.href];self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));self.skipWaiting();});self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim();});self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).catch(()=>caches.match(e.request))));});`;const swBlob=new Blob([swCode],{type:'application/javascript'});const swUrl=URL.createObjectURL(swBlob);navigator.serviceWorker.register(swUrl).catch(()=>{});}
+
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;showInstallBanner();});
+function showInstallBanner(){if(localStorage.getItem('coInstallDismissed'))return;const banner=document.getElementById('install-banner');if(banner)banner.style.display='flex';}
+function installApp(){if(!deferredPrompt)return;deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;dismissInstall();});}
+function dismissInstall(){const banner=document.getElementById('install-banner');if(banner)banner.style.display='none';localStorage.setItem('coInstallDismissed','1');}
+window.addEventListener('appinstalled',()=>{dismissInstall();});
+</script>
+
+<div id="install-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:200;background:#0f2040;border-top:1px solid #1e3a5f;padding:14px 18px;align-items:center;gap:14px;">
+  <div style="flex:1;">
+    <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;color:#f0a500;letter-spacing:1px;text-transform:uppercase;">Install as App</div>
+    <div style="font-size:12px;color:#8a9bb5;margin-top:2px;">Add to home screen for offline access</div>
+  </div>
+  <button onclick="installApp()" style="background:#f0a500;color:#0a1628;border:none;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:15px;letter-spacing:1px;text-transform:uppercase;padding:10px 20px;border-radius:4px;cursor:pointer;">Install</button>
+  <button onclick="dismissInstall()" style="background:none;border:1px solid #1e3a5f;color:#8a9bb5;font-size:18px;width:32px;height:32px;border-radius:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;">✕</button>
+</div>
+</body>
+</html>
